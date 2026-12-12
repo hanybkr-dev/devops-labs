@@ -1,7 +1,7 @@
 === lesson: 105 ===
 === dir: labs/k8s ===
 === commands ===
-kind create cluster --name demo --wait 150s; kubectl create deployment web --image=nginx:1.27-alpine --replicas=3; sleep 8; kubectl get pods; kubectl set image deployment/web web=nginx:1.26-alpine; kubectl rollout status deployment/web --timeout=120s; kubectl rollout history deployment/web; kubectl set image deployment/web web=nginx:this-tag-does-not-exist; sleep 15; kubectl get pods; kubectl rollout status deployment/web --timeout=20s || true; kubectl rollout undo deployment/web; kubectl rollout status deployment/web --timeout=120s; kubectl get pods
+kind create cluster --name demo --wait 150s; kubectl create deployment web --image=nginx:1.27-alpine --replicas=3; sleep 8; kubectl get pods; kubectl set image deployment/web nginx=nginx:1.26-alpine; kubectl rollout status deployment/web --timeout=120s; kubectl rollout history deployment/web; kubectl set image deployment/web nginx=nginx:this-tag-does-not-exist; sleep 15; kubectl get pods; kubectl rollout status deployment/web --timeout=20s || true; kubectl rollout undo deployment/web; kubectl rollout status deployment/web --timeout=120s; kubectl get pods
 === output ===
 + kind create cluster --name demo --wait 150s
 Creating cluster "demo" ...
@@ -19,20 +19,64 @@ Creating cluster "demo" ...
  ✓ Installing StorageClass 💾
  • Waiting ≤ 2m30s for control-plane = Ready ⏳  ...
  ✓ Waiting ≤ 2m30s for control-plane = Ready ⏳
- • Ready after 16s 💚
+ • Ready after 19s 💚
 Set kubectl context to "kind-demo"
 You can now use your cluster with:
 
 kubectl cluster-info --context kind-demo
 
-Not sure what to do next? 😅  Check out https://kind.sigs.k8s.io/docs/user/quick-start/
+Have a question, bug, or feature request? Let us know! https://kind.sigs.k8s.io/#community 🙂
 + kubectl create deployment web --image=nginx:1.27-alpine --replicas=3
 deployment.apps/web created
 + sleep 8
 + kubectl get pods
-NAME                  READY   STATUS    RESTARTS   AGE
-web-7c6cdd646-c7zlv   1/1     Running   0          8s
-web-7c6cdd646-fvl5j   1/1     Running   0          8s
-web-7c6cdd646-zhn45   1/1     Running   0          8s
-+ kubectl set image deployment/web web=nginx:1.26-alpine
-error: unable to find container named "web"
+NAME                  READY   STATUS              RESTARTS   AGE
+web-7c6cdd646-759b2   0/1     ContainerCreating   0          8s
+web-7c6cdd646-gzppl   0/1     ContainerCreating   0          8s
+web-7c6cdd646-lcd2m   0/1     ContainerCreating   0          8s
++ kubectl set image deployment/web nginx=nginx:1.26-alpine
+deployment.apps/web image updated
++ kubectl rollout status deployment/web --timeout=120s
+Waiting for deployment "web" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "web" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "web" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "web" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "web" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "web" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "web" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "web" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "web" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "web" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "web" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "web" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "web" rollout to finish: 1 old replicas are pending termination...
+deployment "web" successfully rolled out
++ kubectl rollout history deployment/web
+deployment.apps/web 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+
++ kubectl set image deployment/web nginx=nginx:this-tag-does-not-exist
+deployment.apps/web image updated
++ sleep 15
++ kubectl get pods
+NAME                   READY   STATUS             RESTARTS   AGE
+web-58f46f9889-shtl6   0/1     ImagePullBackOff   0          15s
+web-5fdd764687-5g8w7   1/1     Running            0          16s
+web-5fdd764687-625dn   1/1     Running            0          16s
+web-5fdd764687-6d285   1/1     Running            0          21s
++ kubectl rollout status deployment/web --timeout=20s
+Waiting for deployment "web" rollout to finish: 1 out of 3 new replicas have been updated...
+error: timed out waiting for the condition
++ true
++ kubectl rollout undo deployment/web
+deployment.apps/web rolled back
++ kubectl rollout status deployment/web --timeout=120s
+deployment "web" successfully rolled out
++ kubectl get pods
+NAME                   READY   STATUS        RESTARTS   AGE
+web-58f46f9889-shtl6   0/1     Terminating   0          36s
+web-5fdd764687-5g8w7   1/1     Running       0          37s
+web-5fdd764687-625dn   1/1     Running       0          37s
+web-5fdd764687-6d285   1/1     Running       0          42s
