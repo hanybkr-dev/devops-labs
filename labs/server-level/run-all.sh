@@ -191,9 +191,17 @@ lesson58() {
   sudo systemctl restart demo; sleep 3; systemctl is-active demo; curl -s -o /dev/null -w 'after_restart=%{http_code}\n' localhost:8080
 }
 
+lesson58fix() {
+  set -x
+  sudo systemctl enable demo-task.timer
+  systemctl is-enabled demo demo-task.timer
+  systemctl list-timers demo-task.timer --no-pager | head -3
+}
+
 for n in 51 52 53 54 55 56 57 58; do
   ( "lesson$n" ) 2>&1 | tee "$LOGDIR/lesson-$n.txt"
 done
+( lesson58fix ) 2>&1 | tee "$LOGDIR/lesson-58-fix.txt"
 
 echo "=== log files ==="
 ls -l "$LOGDIR"
