@@ -1,7 +1,7 @@
 === lesson: 113 ===
 === dir: labs/tf/113 ===
 === commands ===
-curl -sLo tf.zip https://releases.hashicorp.com/terraform/1.9.8/terraform_1.9.8_linux_amd64.zip && unzip -o -q tf.zip && sudo mv -f terraform /usr/local/bin/ && terraform version; terraform init; terraform plan -no-color | grep -E 'name|environment|local_file' | head -8; terraform plan -var="name=FromCLI" -no-color | grep -E 'name_used|content' | head -5; terraform apply -auto-approve; terraform output; TF_VAR_name=FromEnv terraform plan -no-color | grep -E 'name_used' | head -3; (terraform plan -var="name=Ab" -no-color 2>&1 | tail -6) || true; terraform destroy -auto-approve
+curl -sLo tf.zip https://releases.hashicorp.com/terraform/1.9.8/terraform_1.9.8_linux_amd64.zip && unzip -o -q tf.zip && sudo mv -f terraform /usr/local/bin/ && terraform version; terraform init; terraform plan -no-color | grep -E 'name|environment|local_file' | head -8; terraform plan -var="name=FromCLI" -no-color | grep -E 'name_used|content' | head -5; terraform apply -auto-approve; terraform output; (TF_VAR_name=FromEnv terraform plan -no-color | grep -E 'name_used' | head -3) || true; (terraform plan -var="name=Ab" -no-color 2>&1 | tail -6) || true; terraform destroy -auto-approve
 === output ===
 + curl -sLo tf.zip https://releases.hashicorp.com/terraform/1.9.8/terraform_1.9.8_linux_amd64.zip
 + unzip -o -q tf.zip
@@ -96,3 +96,50 @@ name_used = "Hany-from-tfvars"
 + terraform plan -no-color
 + grep -E name_used
 + head -3
++ true
++ terraform plan -var=name=Ab -no-color
++ tail -6
+    ├────────────────
+    │ var.name is "Ab"
+
+الاسم لازم 3 حروف على الأقل.
+
+This was checked by the validation rule at variables.tf:6,3-13.
++ true
++ terraform destroy -auto-approve
+[0m[1mlocal_file.config: Refreshing state... [id=d04d32e3d617b9c89a04f6f66059dcfab5b13798][0m
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [31m-[0m destroy[0m
+
+Terraform will perform the following actions:
+
+[1m  # local_file.config[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "local_file" "config" {
+      [31m-[0m[0m content              = <<-EOT
+            name=Hany-from-tfvars
+            environment=prod
+        EOT [90m-> null[0m[0m
+      [31m-[0m[0m content_base64sha256 = "xJMkCyfmx/y9t97vaMXJspZBiHEer8p2MTlWDuyMjQ4=" [90m-> null[0m[0m
+      [31m-[0m[0m content_base64sha512 = "VPZLmoUxcdorszbYFkD1ZqdC4zXfnUi0ol1t5IKq/GtUt0AfquK8Uomg/KmJvh5AVfAV0txxq+M4YDf0CcFIQA==" [90m-> null[0m[0m
+      [31m-[0m[0m content_md5          = "c0936db1a410ba5d8662eb6ca6c1b69e" [90m-> null[0m[0m
+      [31m-[0m[0m content_sha1         = "d04d32e3d617b9c89a04f6f66059dcfab5b13798" [90m-> null[0m[0m
+      [31m-[0m[0m content_sha256       = "c493240b27e6c7fcbdb7deef68c5c9b2964188711eafca763139560eec8c8d0e" [90m-> null[0m[0m
+      [31m-[0m[0m content_sha512       = "54f64b9a853171da2bb336d81640f566a742e335df9d48b4a25d6de482aafc6b54b7401faae2bc5289a0fca989be1e4055f015d2dc71abe3386037f409c14840" [90m-> null[0m[0m
+      [31m-[0m[0m directory_permission = "0777" [90m-> null[0m[0m
+      [31m-[0m[0m file_permission      = "0777" [90m-> null[0m[0m
+      [31m-[0m[0m filename             = "./config-prod.txt" [90m-> null[0m[0m
+      [31m-[0m[0m id                   = "d04d32e3d617b9c89a04f6f66059dcfab5b13798" [90m-> null[0m[0m
+    }
+
+[1mPlan:[0m 0 to add, 0 to change, 1 to destroy.
+[0m
+Changes to Outputs:
+  [31m-[0m[0m file      = "./config-prod.txt" [90m-> null[0m[0m
+  [31m-[0m[0m name_used = "Hany-from-tfvars" [90m-> null[0m[0m
+[0m[1mlocal_file.config: Destroying... [id=d04d32e3d617b9c89a04f6f66059dcfab5b13798][0m[0m
+[0m[1mlocal_file.config: Destruction complete after 0s[0m
+[0m[1m[32m
+Destroy complete! Resources: 1 destroyed.
+[0m
