@@ -1,0 +1,46 @@
+=== lesson: 103 ===
+=== dir: labs/k8s ===
+=== commands ===
+kind create cluster --name demo --wait 150s; kubectl create deployment web --image=nginx:1.27-alpine --replicas=2; kubectl expose deployment web --type=NodePort --port=80; sleep 5; kubectl get svc; kubectl run curl-test --rm -i --restart=Never --image=curlimages/curl -- curl -s -m 10 http://web | head -4; (kubectl port-forward svc/web 8080:80 >/tmp/pf.log 2>&1 &) ; sleep 6; curl -s -o /dev/null -w 'port_forward=%{http_code}\n' localhost:8080; kubectl get endpoints web
+=== output ===
++ kind create cluster --name demo --wait 150s
+Creating cluster "demo" ...
+ • Ensuring node image (kindest/node:v1.37.0) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.37.0) 🖼️
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Waiting ≤ 2m30s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 2m30s for control-plane = Ready ⏳
+ • Ready after 17s 💚
+Set kubectl context to "kind-demo"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-demo
+
+Thanks for using kind! 😊
++ kubectl create deployment web --image=nginx:1.27-alpine --replicas=2
+deployment.apps/web created
++ kubectl expose deployment web --type=NodePort --port=80
+service/web exposed
++ sleep 5
++ kubectl get svc
+NAME         TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+kubernetes   ClusterIP   10.96.0.1       <none>        443/TCP        28s
+web          NodePort    10.96.236.221   <none>        80:32075/TCP   5s
++ kubectl run curl-test --rm -i --restart=Never --image=curlimages/curl -- curl -s -m 10 http://web
++ head -4
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+warning: couldn't attach to pod/curl-test, falling back to streaming logs: Internal error occurred: Internal error occurred: error attaching to container: failed to load task: context deadline exceeded
