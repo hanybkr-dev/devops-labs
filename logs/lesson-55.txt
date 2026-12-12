@@ -7,15 +7,15 @@ active
 + ps -o user,pid,cmd -C python3
 + head -3
 USER         PID CMD
-www-data    2817 /usr/bin/python3 -m http.server 8080
+www-data    2811 /usr/bin/python3 -m http.server 8080
 + systemd-analyze verify /etc/systemd/system/demo.service
 /usr/lib/systemd/system/xfs_scrub_all.service:26: Support for option CPUAccounting= has been removed and it is ignored
 /usr/lib/systemd/system/system-xfs_scrub.slice:15: Support for option CPUAccounting= has been removed and it is ignored
 /usr/lib/systemd/system/walinuxagent.service:21: Support for option CPUAccounting= has been removed and it is ignored
 + echo 'verify: OK'
 verify: OK
-+ systemd-analyze security demo --no-pager
 + tail -6
++ systemd-analyze security demo --no-pager
 ✓ RestrictAddressFamilies=~AF_UNIX                            Service cannot allocate local sockets                              
 ✓ RestrictAddressFamilies=~…                                  Service cannot allocate exotic sockets                             
 ✓ CapabilityBoundingSet=~CAP_MAC_*                            Service cannot adjust SMACK MAC                                    

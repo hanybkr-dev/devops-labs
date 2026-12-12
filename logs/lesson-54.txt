@@ -4,7 +4,7 @@ Created symlink '/etc/systemd/system/multi-user.target.wants/demo.service' → '
 + systemctl is-enabled demo
 enabled
 + ls -l /etc/systemd/system/multi-user.target.wants/demo.service
-lrwxrwxrwx 1 root root 32 Dec 12 22:33 /etc/systemd/system/multi-user.target.wants/demo.service -> /etc/systemd/system/demo.service
+lrwxrwxrwx 1 root root 32 Dec 12 22:45 /etc/systemd/system/multi-user.target.wants/demo.service -> /etc/systemd/system/demo.service
 + sudo cp demo-task.sh /usr/local/bin/demo-task.sh
 + sudo chmod +x /usr/local/bin/demo-task.sh
 + sudo cp demo-task.service demo-task.timer /etc/systemd/system/
@@ -14,26 +14,26 @@ lrwxrwxrwx 1 root root 32 Dec 12 22:33 /etc/systemd/system/multi-user.target.wan
 + systemctl list-timers --all --no-pager
 + head -6
 NEXT                             LEFT LAST                         PASSED UNIT                           ACTIVATES
-Sat 2026-12-12 22:34:27 UTC       32s -                                 - demo-task.timer                demo-task.service
-Sat 2026-12-12 22:38:28 UTC  4min 33s -                                 - update-notifier-download.timer update-notifier-download.service
-Sat 2026-12-12 22:39:00 UTC      5min Sat 2026-12-12 22:33:36 UTC 18s ago phpsessionclean.timer          phpsessionclean.service
-Sat 2026-12-12 22:40:00 UTC      6min -                                 - sysstat-collect.timer          sysstat-collect.service
-Sat 2026-12-12 22:48:27 UTC     14min -                                 - systemd-tmpfiles-clean.timer   systemd-tmpfiles-clean.service
+Sat 2026-12-12 22:46:13 UTC       19s -                                 - demo-task.timer                demo-task.service
+Sat 2026-12-12 22:50:00 UTC   4min 6s -                                 - sysstat-collect.timer          sysstat-collect.service
+Sat 2026-12-12 22:50:15 UTC  4min 21s -                                 - update-notifier-download.timer update-notifier-download.service
+Sat 2026-12-12 22:53:23 UTC      7min Sun 2026-11-29 21:08:42 UTC       - logrotate.timer                logrotate.service
+Sat 2026-12-12 23:00:13 UTC     14min -                                 - systemd-tmpfiles-clean.timer   systemd-tmpfiles-clean.service
 + sudo systemctl start demo-task.service
 + sleep 1
 + systemctl status demo-task --no-pager
 + head -8
 ○ demo-task.service - Demo periodic task
      Loaded: loaded (/etc/systemd/system/demo-task.service; static)
-     Active: inactive (dead) since Sat 2026-12-12 22:33:54 UTC; 1s ago
- Invocation: d9cd2146ebb94aae99355b8dcd940bfa
+     Active: inactive (dead) since Sat 2026-12-12 22:45:54 UTC; 1s ago
+ Invocation: 9a26291b6fe34ebea55ce3b3f2207f82
 TriggeredBy: ● demo-task.timer
-    Process: 2726 ExecStart=/usr/local/bin/demo-task.sh (code=exited, status=0/SUCCESS)
-   Main PID: 2726 (code=exited, status=0/SUCCESS)
+    Process: 2721 ExecStart=/usr/local/bin/demo-task.sh (code=exited, status=0/SUCCESS)
+   Main PID: 2721 (code=exited, status=0/SUCCESS)
    Mem peak: 2.3M
 + journalctl -u demo-task --no-pager
 + tail -4
-Dec 12 22:33:54 runnervm5g69j systemd[1]: Starting demo-task.service - Demo periodic task...
-Dec 12 22:33:54 runnervm5g69j demo-task.sh[2726]: 2026-12-12T22:33:54+00:00 demo task ran
-Dec 12 22:33:54 runnervm5g69j systemd[1]: demo-task.service: Deactivated successfully.
-Dec 12 22:33:54 runnervm5g69j systemd[1]: Finished demo-task.service - Demo periodic task.
+Dec 12 22:45:53 runnervm5g69j systemd[1]: Starting demo-task.service - Demo periodic task...
+Dec 12 22:45:54 runnervm5g69j demo-task.sh[2721]: 2026-12-12T22:45:53+00:00 demo task ran
+Dec 12 22:45:54 runnervm5g69j systemd[1]: demo-task.service: Deactivated successfully.
+Dec 12 22:45:54 runnervm5g69j systemd[1]: Finished demo-task.service - Demo periodic task.

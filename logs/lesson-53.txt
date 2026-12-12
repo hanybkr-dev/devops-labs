@@ -1,23 +1,23 @@
 + journalctl -u demo --no-pager
 + tail -5
-Dec 12 22:33:47 runnervm5g69j systemd[1]: Started demo.service - Demo web service for DevOps course.
-Dec 12 22:33:49 runnervm5g69j python3[2496]: 127.0.0.1 - - [12/Dec/2026 22:33:49] "GET / HTTP/1.1" 200 -
+Dec 12 22:45:47 runnervm5g69j systemd[1]: Started demo.service - Demo web service for DevOps course.
+Dec 12 22:45:49 runnervm5g69j python3[2523]: 127.0.0.1 - - [12/Dec/2026 22:45:49] "GET / HTTP/1.1" 200 -
 + journalctl -u demo --since '10 min ago' --no-pager
 + wc -l
 2
 + sudo systemctl restart demo
 + sleep 2
 + journalctl -u demo -n 4 --no-pager
-Dec 12 22:33:49 runnervm5g69j systemd[1]: Stopping demo.service - Demo web service for DevOps course...
-Dec 12 22:33:49 runnervm5g69j systemd[1]: demo.service: Deactivated successfully.
-Dec 12 22:33:49 runnervm5g69j systemd[1]: Stopped demo.service - Demo web service for DevOps course.
-Dec 12 22:33:50 runnervm5g69j systemd[1]: Started demo.service - Demo web service for DevOps course.
+Dec 12 22:45:49 runnervm5g69j systemd[1]: Stopping demo.service - Demo web service for DevOps course...
+Dec 12 22:45:49 runnervm5g69j systemd[1]: demo.service: Deactivated successfully.
+Dec 12 22:45:49 runnervm5g69j systemd[1]: Stopped demo.service - Demo web service for DevOps course.
+Dec 12 22:45:49 runnervm5g69j systemd[1]: Started demo.service - Demo web service for DevOps course.
 + journalctl -p err -b --no-pager
 + tail -5
-Dec 12 22:33:35 runnervm5g69j (udev-worker)[859]: sda1: /etc/udev/rules.d/99-readahead.rules:1 ATTR{queue/read_ahead_kb}="128": Could not chase sysfs attribute "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/f8b3781a-1e82-4818-a1c3-63d806ec15bb/host0/target0:0:0/0:0:0:0/block/sda/sda1/queue/read_ahead_kb", ignoring: No such file or directory
-Dec 12 22:33:35 runnervm5g69j (udev-worker)[898]: sda14: /etc/udev/rules.d/99-readahead.rules:1 ATTR{queue/read_ahead_kb}="128": Could not chase sysfs attribute "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/f8b3781a-1e82-4818-a1c3-63d806ec15bb/host0/target0:0:0/0:0:0:0/block/sda/sda14/queue/read_ahead_kb", ignoring: No such file or directory
-Dec 12 22:33:36 runnervm5g69j kernel: ephemeral0: Can't lookup blockdev
-Dec 12 22:33:37 runnervm5g69j kernel: ephemeral0: Can't lookup blockdev
-Dec 12 22:33:37 runnervm5g69j systemd[1]: Failed to mount mnt.mount - /mnt.
+Dec 12 22:45:22 runnervm5g69j (udev-worker)[858]: sda1: /etc/udev/rules.d/99-readahead.rules:1 ATTR{queue/read_ahead_kb}="128": Could not chase sysfs attribute "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/f8b3781a-1e82-4818-a1c3-63d806ec15bb/host0/target0:0:0/0:0:0:0/block/sda/sda1/queue/read_ahead_kb", ignoring: No such file or directory
+Dec 12 22:45:22 runnervm5g69j (udev-worker)[898]: sda14: /etc/udev/rules.d/99-readahead.rules:1 ATTR{queue/read_ahead_kb}="128": Could not chase sysfs attribute "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/f8b3781a-1e82-4818-a1c3-63d806ec15bb/host0/target0:0:0/0:0:0:0/block/sda/sda14/queue/read_ahead_kb", ignoring: No such file or directory
+Dec 12 22:45:23 runnervm5g69j kernel: ephemeral0: Can't lookup blockdev
+Dec 12 22:45:24 runnervm5g69j kernel: ephemeral0: Can't lookup blockdev
+Dec 12 22:45:24 runnervm5g69j systemd[1]: Failed to mount mnt.mount - /mnt.
 + journalctl --disk-usage
 Archived and active journals take up 24M in the file system.

@@ -11,13 +11,13 @@ nginx=200
 + systemctl list-timers demo-task.timer --no-pager
 + head -3
 NEXT                        LEFT LAST PASSED UNIT            ACTIVATES
-Sat 2026-12-12 22:34:27 UTC  18s -         - demo-task.timer demo-task.service
+Sat 2026-12-12 22:46:13 UTC   5s -         - demo-task.timer demo-task.service
 
 + journalctl -u demo --since '15 min ago' --no-pager
 + tail -3
-Dec 12 22:34:05 runnervm5g69j python3[2817]: 127.0.0.1 - - [12/Dec/2026 22:34:05] "GET / HTTP/1.0" 200 -
-Dec 12 22:34:05 runnervm5g69j python3[2817]: 127.0.0.1 - - [12/Dec/2026 22:34:05] "GET / HTTP/1.0" 200 -
-Dec 12 22:34:08 runnervm5g69j python3[2817]: 127.0.0.1 - - [12/Dec/2026 22:34:08] "GET / HTTP/1.1" 200 -
+Dec 12 22:46:04 runnervm5g69j python3[2811]: 127.0.0.1 - - [12/Dec/2026 22:46:04] "GET / HTTP/1.0" 200 -
+Dec 12 22:46:04 runnervm5g69j python3[2811]: 127.0.0.1 - - [12/Dec/2026 22:46:04] "GET / HTTP/1.0" 200 -
+Dec 12 22:46:08 runnervm5g69j python3[2811]: 127.0.0.1 - - [12/Dec/2026 22:46:08] "GET / HTTP/1.1" 200 -
 + systemd-analyze security demo --no-pager
 + tail -3
 ✗ UMask=                                                      Files created by service are world-readable by default                  0.1

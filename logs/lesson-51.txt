@@ -23,10 +23,10 @@ starting
      Loaded: loaded (/usr/lib/systemd/system/systemd-journald.service; static)
     Drop-In: /usr/lib/systemd/system/systemd-journald.service.d
              └─nice.conf
-     Active: active (running) since Sat 2026-12-12 22:33:30 UTC; 17s ago
- Invocation: c6139884db734257816cbadf222210cf
-TriggeredBy: ● systemd-journald.socket
-             ○ systemd-journald-audit.socket
+     Active: active (running) since Sat 2026-12-12 22:45:16 UTC; 29s ago
+ Invocation: 36a6225d2c364af684f7f869dd98aab5
+TriggeredBy: ● systemd-journald-dev-log.socket
+             ● systemd-journald.socket
 + systemctl is-enabled systemd-journald
 static
 + systemctl is-active systemd-journald

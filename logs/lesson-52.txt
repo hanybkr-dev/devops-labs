@@ -12,12 +12,12 @@ active
 + head -8
 ● demo.service - Demo web service for DevOps course
      Loaded: loaded (/etc/systemd/system/demo.service; disabled; preset: enabled)
-     Active: active (running) since Sat 2026-12-12 22:33:47 UTC; 2s ago
- Invocation: 9a4e95174a0640438e9d1c136f6024ef
-   Main PID: 2496 (python3)
+     Active: active (running) since Sat 2026-12-12 22:45:47 UTC; 2s ago
+ Invocation: a57256a8884140f99861fdc4148e8569
+   Main PID: 2523 (python3)
       Tasks: 1 (limit: 17436)
-     Memory: 11.8M (peak: 11.9M)
-        CPU: 61ms
+     Memory: 11.9M (peak: 11.9M)
+        CPU: 62ms
 + curl -s localhost:8080
 hello from systemd service
 + systemctl cat demo

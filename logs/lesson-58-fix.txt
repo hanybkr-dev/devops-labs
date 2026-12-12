@@ -1,0 +1,10 @@
++ sudo systemctl enable demo-task.timer
+Created symlink '/etc/systemd/system/timers.target.wants/demo-task.timer' → '/etc/systemd/system/demo-task.timer'.
++ systemctl is-enabled demo demo-task.timer
+enabled
+enabled
++ systemctl list-timers demo-task.timer --no-pager
++ head -3
+NEXT                        LEFT LAST PASSED UNIT            ACTIVATES
+Sat 2026-12-12 22:46:13 UTC   2s -         - demo-task.timer demo-task.service
+
