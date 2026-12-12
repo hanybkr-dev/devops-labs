@@ -1,0 +1,89 @@
+=== lesson: tf-seed ===
+=== dir: . ===
+=== commands ===
+bash labs/tf/seed.sh
+=== output ===
++ bash labs/tf/seed.sh
+labs/tf:
+111
+112
+113
+114
+115
+116
+117
+118
+seed.sh
+
+labs/tf/111:
+main.tf
+
+labs/tf/112:
+main.tf
+outputs.tf
+variables.tf
+
+labs/tf/113:
+main.tf
+outputs.tf
+terraform.tfvars
+variables.tf
+
+labs/tf/114:
+main.tf
+
+labs/tf/115:
+main.tf
+modules
+
+labs/tf/115/modules:
+greeting
+
+labs/tf/115/modules/greeting:
+main.tf
+outputs.tf
+variables.tf
+
+labs/tf/116:
+main.tf
+
+labs/tf/117:
+main.tf
+
+labs/tf/118:
+main.tf
+modules
+
+labs/tf/118/modules:
+app
+
+labs/tf/118/modules/app:
+main.tf
+outputs.tf
+variables.tf
+[main f6053f6] Add terraform lab files for lessons 111-114
+ 19 files changed, 248 insertions(+)
+ create mode 100644 labs/tf/111/main.tf
+ create mode 100644 labs/tf/112/main.tf
+ create mode 100644 labs/tf/112/outputs.tf
+ create mode 100644 labs/tf/112/variables.tf
+ create mode 100644 labs/tf/113/main.tf
+ create mode 100644 labs/tf/113/outputs.tf
+ create mode 100644 labs/tf/113/terraform.tfvars
+ create mode 100644 labs/tf/113/variables.tf
+ create mode 100644 labs/tf/114/main.tf
+ create mode 100644 labs/tf/115/main.tf
+ create mode 100644 labs/tf/115/modules/greeting/main.tf
+ create mode 100644 labs/tf/115/modules/greeting/outputs.tf
+ create mode 100644 labs/tf/115/modules/greeting/variables.tf
+ create mode 100644 labs/tf/116/main.tf
+ create mode 100644 labs/tf/117/main.tf
+ create mode 100644 labs/tf/118/main.tf
+ create mode 100644 labs/tf/118/modules/app/main.tf
+ create mode 100644 labs/tf/118/modules/app/outputs.tf
+ create mode 100644 labs/tf/118/modules/app/variables.tf
+From https://github.com/hanybkr-dev/devops-labs
+ * branch            main       -> FETCH_HEAD
+Current branch main is up to date.
+To https://github.com/hanybkr-dev/devops-labs
+   8699f97..f6053f6  main -> main
