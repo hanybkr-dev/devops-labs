@@ -1,0 +1,144 @@
+=== lesson: 112 ===
+=== dir: labs/tf/112 ===
+=== commands ===
+curl -sLo tf.zip https://releases.hashicorp.com/terraform/1.9.8/terraform_1.9.8_linux_amd64.zip && unzip -o -q tf.zip && sudo mv -f terraform /usr/local/bin/ && terraform version; terraform init; terraform plan -no-color | tail -25; terraform apply -auto-approve; terraform output; cat greeting.txt; terraform output -raw file_hash; echo; terraform destroy -auto-approve
+=== output ===
++ curl -sLo tf.zip https://releases.hashicorp.com/terraform/1.9.8/terraform_1.9.8_linux_amd64.zip
++ unzip -o -q tf.zip
++ sudo mv -f terraform /usr/local/bin/
++ terraform version
+Terraform v1.9.8
+on linux_amd64
+
+Your version of Terraform is out of date! The latest version
+is 1.17.3. You can update by downloading from https://www.terraform.io/downloads.html
++ terraform init
+[0m[1mInitializing the backend...[0m
+[0m[1mInitializing provider plugins...[0m
+- Finding hashicorp/local versions matching "~> 2.5"...
+- Installing hashicorp/local v2.9.1...
+- Installed hashicorp/local v2.9.1 (signed by HashiCorp)
+Terraform has created a lock file [1m.terraform.lock.hcl[0m to record the provider
+selections it made above. Include this file in your version control repository
+so that Terraform can guarantee to make the same selections by default when
+you run "terraform init" in the future.[0m
+
+[0m[1m[32mTerraform has been successfully initialized![0m[32m[0m
+[0m[32m
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.[0m
++ terraform plan -no-color
++ tail -25
+      + content              = <<-EOT
+            أهلاً يا هاني — البنية دي اتعملت بالكود
+        EOT
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0777"
+      + filename             = "./greeting.txt"
+      + id                   = (known after apply)
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + file_hash = (known after apply)
+  + file_path = "./greeting.txt"
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
++ terraform apply -auto-approve
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [32m+[0m create[0m
+
+Terraform will perform the following actions:
+
+[1m  # local_file.greeting[0m will be created
+[0m  [32m+[0m[0m resource "local_file" "greeting" {
+      [32m+[0m[0m content              = <<-EOT
+            أهلاً يا هاني — البنية دي اتعملت بالكود
+        EOT
+      [32m+[0m[0m content_base64sha256 = (known after apply)
+      [32m+[0m[0m content_base64sha512 = (known after apply)
+      [32m+[0m[0m content_md5          = (known after apply)
+      [32m+[0m[0m content_sha1         = (known after apply)
+      [32m+[0m[0m content_sha256       = (known after apply)
+      [32m+[0m[0m content_sha512       = (known after apply)
+      [32m+[0m[0m directory_permission = "0777"
+      [32m+[0m[0m file_permission      = "0777"
+      [32m+[0m[0m filename             = "./greeting.txt"
+      [32m+[0m[0m id                   = (known after apply)
+    }
+
+[1mPlan:[0m 1 to add, 0 to change, 0 to destroy.
+[0m
+Changes to Outputs:
+  [32m+[0m[0m file_hash = (known after apply)
+  [32m+[0m[0m file_path = "./greeting.txt"
+[0m[1mlocal_file.greeting: Creating...[0m[0m
+[0m[1mlocal_file.greeting: Creation complete after 0s [id=a8056af2011ac50c03caab89d13fd419fb589989][0m
+[0m[1m[32m
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+[0m[0m[1m[32m
+Outputs:
+
+[0mfile_hash = "e8cacfdc5cc6da92949539a841b702f2"
+file_path = "./greeting.txt"
++ terraform output
+file_hash = "e8cacfdc5cc6da92949539a841b702f2"
+file_path = "./greeting.txt"
++ cat greeting.txt
+أهلاً يا هاني — البنية دي اتعملت بالكود
++ terraform output -raw file_hash
+e8cacfdc5cc6da92949539a841b702f2+ echo
+
++ terraform destroy -auto-approve
+[0m[1mlocal_file.greeting: Refreshing state... [id=a8056af2011ac50c03caab89d13fd419fb589989][0m
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [31m-[0m destroy[0m
+
+Terraform will perform the following actions:
+
+[1m  # local_file.greeting[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "local_file" "greeting" {
+      [31m-[0m[0m content              = <<-EOT
+            أهلاً يا هاني — البنية دي اتعملت بالكود
+        EOT [90m-> null[0m[0m
+      [31m-[0m[0m content_base64sha256 = "FMbXcC3x1RYSuJhyULRJY0OrFCdY8RWossr1UoqJeRM=" [90m-> null[0m[0m
+      [31m-[0m[0m content_base64sha512 = "gQRrjxg2iwKXsZzW8UJR9oRnaTo0TJe/6VPl6mzOsUxwfk80ej9GAozMCoyyxHuQ5v7LtlzTxG6tV3wXT2G7Fw==" [90m-> null[0m[0m
+      [31m-[0m[0m content_md5          = "e8cacfdc5cc6da92949539a841b702f2" [90m-> null[0m[0m
+      [31m-[0m[0m content_sha1         = "a8056af2011ac50c03caab89d13fd419fb589989" [90m-> null[0m[0m
+      [31m-[0m[0m content_sha256       = "14c6d7702df1d51612b8987250b4496343ab142758f115a8b2caf5528a897913" [90m-> null[0m[0m
+      [31m-[0m[0m content_sha512       = "81046b8f18368b0297b19cd6f14251f68467693a344c97bfe953e5ea6cceb14c707e4f347a3f46028ccc0a8cb2c47b90e6fecbb65cd3c46ead577c174f61bb17" [90m-> null[0m[0m
+      [31m-[0m[0m directory_permission = "0777" [90m-> null[0m[0m
+      [31m-[0m[0m file_permission      = "0777" [90m-> null[0m[0m
+      [31m-[0m[0m filename             = "./greeting.txt" [90m-> null[0m[0m
+      [31m-[0m[0m id                   = "a8056af2011ac50c03caab89d13fd419fb589989" [90m-> null[0m[0m
+    }
+
+[1mPlan:[0m 0 to add, 0 to change, 1 to destroy.
+[0m
+Changes to Outputs:
+  [31m-[0m[0m file_hash = "e8cacfdc5cc6da92949539a841b702f2" [90m-> null[0m[0m
+  [31m-[0m[0m file_path = "./greeting.txt" [90m-> null[0m[0m
+[0m[1mlocal_file.greeting: Destroying... [id=a8056af2011ac50c03caab89d13fd419fb589989][0m[0m
+[0m[1mlocal_file.greeting: Destruction complete after 0s[0m
+[0m[1m[32m
+Destroy complete! Resources: 1 destroyed.
+[0m
