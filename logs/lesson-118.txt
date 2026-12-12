@@ -1,0 +1,303 @@
+=== lesson: 118 ===
+=== dir: labs/tf/118 ===
+=== commands ===
+curl -sLo tf.zip https://releases.hashicorp.com/terraform/1.9.8/terraform_1.9.8_linux_amd64.zip && unzip -o -q tf.zip && sudo mv -f terraform /usr/local/bin/ && terraform version; terraform init; terraform plan -no-color | tail -25; terraform apply -auto-approve; terraform output; ls -1 devops-*.conf devops-manifest.txt; cat devops-manifest.txt; terraform state list | sort; terraform destroy -auto-approve; (ls devops-* 2>&1 | head -3) || true
+=== output ===
++ curl -sLo tf.zip https://releases.hashicorp.com/terraform/1.9.8/terraform_1.9.8_linux_amd64.zip
++ unzip -o -q tf.zip
++ sudo mv -f terraform /usr/local/bin/
++ terraform version
+Terraform v1.9.8
+on linux_amd64
+
+Your version of Terraform is out of date! The latest version
+is 1.17.3. You can update by downloading from https://www.terraform.io/downloads.html
++ terraform init
+[0m[1mInitializing the backend...[0m
+[0m[1mInitializing modules...[0m
+- app in modules/app
+[0m[1mInitializing provider plugins...[0m
+- Finding hashicorp/local versions matching "~> 2.5"...
+- Installing hashicorp/local v2.9.1...
+- Installed hashicorp/local v2.9.1 (signed by HashiCorp)
+Terraform has created a lock file [1m.terraform.lock.hcl[0m to record the provider
+selections it made above. Include this file in your version control repository
+so that Terraform can guarantee to make the same selections by default when
+you run "terraform init" in the future.[0m
+
+[0m[1m[32mTerraform has been successfully initialized![0m[32m[0m
+[0m[32m
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.[0m
++ terraform plan -no-color
++ tail -25
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0777"
+      + filename             = "./devops-worker.conf"
+      + id                   = (known after apply)
+    }
+
+Plan: 4 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + count_of_files = 4
+  + files          = [
+      + "./devops-api.conf",
+      + "./devops-web.conf",
+      + "./devops-worker.conf",
+      + "./devops-manifest.txt",
+    ]
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
++ terraform apply -auto-approve
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [32m+[0m create[0m
+
+Terraform will perform the following actions:
+
+[1m  # module.app.local_file.manifest[0m will be created
+[0m  [32m+[0m[0m resource "local_file" "manifest" {
+      [32m+[0m[0m content              = <<-EOT
+            project=devops
+            services=web,api,worker
+        EOT
+      [32m+[0m[0m content_base64sha256 = (known after apply)
+      [32m+[0m[0m content_base64sha512 = (known after apply)
+      [32m+[0m[0m content_md5          = (known after apply)
+      [32m+[0m[0m content_sha1         = (known after apply)
+      [32m+[0m[0m content_sha256       = (known after apply)
+      [32m+[0m[0m content_sha512       = (known after apply)
+      [32m+[0m[0m directory_permission = "0777"
+      [32m+[0m[0m file_permission      = "0777"
+      [32m+[0m[0m filename             = "./devops-manifest.txt"
+      [32m+[0m[0m id                   = (known after apply)
+    }
+
+[1m  # module.app.local_file.service["api"][0m will be created
+[0m  [32m+[0m[0m resource "local_file" "service" {
+      [32m+[0m[0m content              = <<-EOT
+            project=devops
+            service=api
+        EOT
+      [32m+[0m[0m content_base64sha256 = (known after apply)
+      [32m+[0m[0m content_base64sha512 = (known after apply)
+      [32m+[0m[0m content_md5          = (known after apply)
+      [32m+[0m[0m content_sha1         = (known after apply)
+      [32m+[0m[0m content_sha256       = (known after apply)
+      [32m+[0m[0m content_sha512       = (known after apply)
+      [32m+[0m[0m directory_permission = "0777"
+      [32m+[0m[0m file_permission      = "0777"
+      [32m+[0m[0m filename             = "./devops-api.conf"
+      [32m+[0m[0m id                   = (known after apply)
+    }
+
+[1m  # module.app.local_file.service["web"][0m will be created
+[0m  [32m+[0m[0m resource "local_file" "service" {
+      [32m+[0m[0m content              = <<-EOT
+            project=devops
+            service=web
+        EOT
+      [32m+[0m[0m content_base64sha256 = (known after apply)
+      [32m+[0m[0m content_base64sha512 = (known after apply)
+      [32m+[0m[0m content_md5          = (known after apply)
+      [32m+[0m[0m content_sha1         = (known after apply)
+      [32m+[0m[0m content_sha256       = (known after apply)
+      [32m+[0m[0m content_sha512       = (known after apply)
+      [32m+[0m[0m directory_permission = "0777"
+      [32m+[0m[0m file_permission      = "0777"
+      [32m+[0m[0m filename             = "./devops-web.conf"
+      [32m+[0m[0m id                   = (known after apply)
+    }
+
+[1m  # module.app.local_file.service["worker"][0m will be created
+[0m  [32m+[0m[0m resource "local_file" "service" {
+      [32m+[0m[0m content              = <<-EOT
+            project=devops
+            service=worker
+        EOT
+      [32m+[0m[0m content_base64sha256 = (known after apply)
+      [32m+[0m[0m content_base64sha512 = (known after apply)
+      [32m+[0m[0m content_md5          = (known after apply)
+      [32m+[0m[0m content_sha1         = (known after apply)
+      [32m+[0m[0m content_sha256       = (known after apply)
+      [32m+[0m[0m content_sha512       = (known after apply)
+      [32m+[0m[0m directory_permission = "0777"
+      [32m+[0m[0m file_permission      = "0777"
+      [32m+[0m[0m filename             = "./devops-worker.conf"
+      [32m+[0m[0m id                   = (known after apply)
+    }
+
+[1mPlan:[0m 4 to add, 0 to change, 0 to destroy.
+[0m
+Changes to Outputs:
+  [32m+[0m[0m count_of_files = 4
+  [32m+[0m[0m files          = [
+      [32m+[0m[0m "./devops-api.conf",
+      [32m+[0m[0m "./devops-web.conf",
+      [32m+[0m[0m "./devops-worker.conf",
+      [32m+[0m[0m "./devops-manifest.txt",
+    ]
+[0m[1mmodule.app.local_file.service["api"]: Creating...[0m[0m
+[0m[1mmodule.app.local_file.service["worker"]: Creating...[0m[0m
+[0m[1mmodule.app.local_file.service["web"]: Creating...[0m[0m
+[0m[1mmodule.app.local_file.service["api"]: Creation complete after 0s [id=1438457206a47956d310960f26246c7ddbd0b448][0m
+[0m[1mmodule.app.local_file.service["worker"]: Creation complete after 0s [id=1e43417d9fd1ef6da273ce4cb6754c072f7bbc88][0m
+[0m[1mmodule.app.local_file.service["web"]: Creation complete after 0s [id=d5612e6465db39eb3eee4d7a0b5d4fb4e4cf8aee][0m
+[0m[1mmodule.app.local_file.manifest: Creating...[0m[0m
+[0m[1mmodule.app.local_file.manifest: Creation complete after 0s [id=20ed62db50d9cdfc7efda4fc7d6d54dfe0526f7b][0m
+[0m[1m[32m
+Apply complete! Resources: 4 added, 0 changed, 0 destroyed.
+[0m[0m[1m[32m
+Outputs:
+
+[0mcount_of_files = 4
+files = [
+  "./devops-api.conf",
+  "./devops-web.conf",
+  "./devops-worker.conf",
+  "./devops-manifest.txt",
+]
++ terraform output
+count_of_files = 4
+files = [
+  "./devops-api.conf",
+  "./devops-web.conf",
+  "./devops-worker.conf",
+  "./devops-manifest.txt",
+]
++ ls -1 devops-api.conf devops-web.conf devops-worker.conf devops-manifest.txt
+devops-api.conf
+devops-manifest.txt
+devops-web.conf
+devops-worker.conf
++ cat devops-manifest.txt
+project=devops
+services=web,api,worker
++ terraform state list
++ sort
+module.app.local_file.manifest
+module.app.local_file.service["api"]
+module.app.local_file.service["web"]
+module.app.local_file.service["worker"]
++ terraform destroy -auto-approve
+[0m[1mmodule.app.local_file.service["web"]: Refreshing state... [id=d5612e6465db39eb3eee4d7a0b5d4fb4e4cf8aee][0m
+[0m[1mmodule.app.local_file.service["api"]: Refreshing state... [id=1438457206a47956d310960f26246c7ddbd0b448][0m
+[0m[1mmodule.app.local_file.service["worker"]: Refreshing state... [id=1e43417d9fd1ef6da273ce4cb6754c072f7bbc88][0m
+[0m[1mmodule.app.local_file.manifest: Refreshing state... [id=20ed62db50d9cdfc7efda4fc7d6d54dfe0526f7b][0m
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [31m-[0m destroy[0m
+
+Terraform will perform the following actions:
+
+[1m  # module.app.local_file.manifest[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "local_file" "manifest" {
+      [31m-[0m[0m content              = <<-EOT
+            project=devops
+            services=web,api,worker
+        EOT [90m-> null[0m[0m
+      [31m-[0m[0m content_base64sha256 = "HF7lT4j7g0ElWxjqO0K3T9Pueqm5jW6hfctYvxRsSzQ=" [90m-> null[0m[0m
+      [31m-[0m[0m content_base64sha512 = "yiIuz6HZpX5vbwO7dBdK/5gkVUk2lIChhKBIPjrG6wTOqfNhfbPf6i42d23RCCn5hNtSmX8lQtJqOT07Pno2NQ==" [90m-> null[0m[0m
+      [31m-[0m[0m content_md5          = "98fadd632bdb2dc982ccd58d13399802" [90m-> null[0m[0m
+      [31m-[0m[0m content_sha1         = "20ed62db50d9cdfc7efda4fc7d6d54dfe0526f7b" [90m-> null[0m[0m
+      [31m-[0m[0m content_sha256       = "1c5ee54f88fb8341255b18ea3b42b74fd3ee7aa9b98d6ea17dcb58bf146c4b34" [90m-> null[0m[0m
+      [31m-[0m[0m content_sha512       = "ca222ecfa1d9a57e6f6f03bb74174aff98245549369480a184a0483e3ac6eb04cea9f3617db3dfea2e36776dd10829f984db52997f2542d26a393d3b3e7a3635" [90m-> null[0m[0m
+      [31m-[0m[0m directory_permission = "0777" [90m-> null[0m[0m
+      [31m-[0m[0m file_permission      = "0777" [90m-> null[0m[0m
+      [31m-[0m[0m filename             = "./devops-manifest.txt" [90m-> null[0m[0m
+      [31m-[0m[0m id                   = "20ed62db50d9cdfc7efda4fc7d6d54dfe0526f7b" [90m-> null[0m[0m
+    }
+
+[1m  # module.app.local_file.service["api"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "local_file" "service" {
+      [31m-[0m[0m content              = <<-EOT
+            project=devops
+            service=api
+        EOT [90m-> null[0m[0m
+      [31m-[0m[0m content_base64sha256 = "n3rRgsnMyifvZbI8GHlpnPcTb2jqub23P6tfPHMO8qU=" [90m-> null[0m[0m
+      [31m-[0m[0m content_base64sha512 = "pJVFGP09QG50ZNJJEzFmrCOAcaexO0wSS2qZNbrn8oF8a+a2/9lt/qaLPA4qVncuVo9/0uwLq+jWeI05wPSWjA==" [90m-> null[0m[0m
+      [31m-[0m[0m content_md5          = "ae05cc9b692335e8ea74ab9f8debef44" [90m-> null[0m[0m
+      [31m-[0m[0m content_sha1         = "1438457206a47956d310960f26246c7ddbd0b448" [90m-> null[0m[0m
+      [31m-[0m[0m content_sha256       = "9f7ad182c9ccca27ef65b23c1879699cf7136f68eab9bdb73fab5f3c730ef2a5" [90m-> null[0m[0m
+      [31m-[0m[0m content_sha512       = "a4954518fd3d406e7464d249133166ac238071a7b13b4c124b6a9935bae7f2817c6be6b6ffd96dfea68b3c0e2a56772e568f7fd2ec0babe8d6788d39c0f4968c" [90m-> null[0m[0m
+      [31m-[0m[0m directory_permission = "0777" [90m-> null[0m[0m
+      [31m-[0m[0m file_permission      = "0777" [90m-> null[0m[0m
+      [31m-[0m[0m filename             = "./devops-api.conf" [90m-> null[0m[0m
+      [31m-[0m[0m id                   = "1438457206a47956d310960f26246c7ddbd0b448" [90m-> null[0m[0m
+    }
+
+[1m  # module.app.local_file.service["web"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "local_file" "service" {
+      [31m-[0m[0m content              = <<-EOT
+            project=devops
+            service=web
+        EOT [90m-> null[0m[0m
+      [31m-[0m[0m content_base64sha256 = "V1TPsvwnn7WBZyNSPOu4xp+H5swolr2j2EnXZnMNNiA=" [90m-> null[0m[0m
+      [31m-[0m[0m content_base64sha512 = "RwECiYC+iiwQQq3zeiz5nFSymAJt++ngBYs7N6gOsdC0KFagVmMhKiRWnYCxLwL7hX0h79cbSE29JbyPAwTsyA==" [90m-> null[0m[0m
+      [31m-[0m[0m content_md5          = "7dad0a17ef31e387493d872d8017c04e" [90m-> null[0m[0m
+      [31m-[0m[0m content_sha1         = "d5612e6465db39eb3eee4d7a0b5d4fb4e4cf8aee" [90m-> null[0m[0m
+      [31m-[0m[0m content_sha256       = "5754cfb2fc279fb5816723523cebb8c69f87e6cc2896bda3d849d766730d3620" [90m-> null[0m[0m
+      [31m-[0m[0m content_sha512       = "4701028980be8a2c1042adf37a2cf99c54b298026dfbe9e0058b3b37a80eb1d0b42856a05663212a24569d80b12f02fb857d21efd71b484dbd25bc8f0304ecc8" [90m-> null[0m[0m
+      [31m-[0m[0m directory_permission = "0777" [90m-> null[0m[0m
+      [31m-[0m[0m file_permission      = "0777" [90m-> null[0m[0m
+      [31m-[0m[0m filename             = "./devops-web.conf" [90m-> null[0m[0m
+      [31m-[0m[0m id                   = "d5612e6465db39eb3eee4d7a0b5d4fb4e4cf8aee" [90m-> null[0m[0m
+    }
+
+[1m  # module.app.local_file.service["worker"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "local_file" "service" {
+      [31m-[0m[0m content              = <<-EOT
+            project=devops
+            service=worker
+        EOT [90m-> null[0m[0m
+      [31m-[0m[0m content_base64sha256 = "KdOl2AYMn/g1xdo3oNK0xUGdosX/BA42yuPG240Raow=" [90m-> null[0m[0m
+      [31m-[0m[0m content_base64sha512 = "REawmELpXETAuzXgBDq4Ch4YSj8D6MNYOYgsberqmRk/s0m2MvwsLTdRxQ1BeOfsjVTaMP2qS+YkQH2Cy96ZHw==" [90m-> null[0m[0m
+      [31m-[0m[0m content_md5          = "d9f4a360cde22a88ab747769deb1a814" [90m-> null[0m[0m
+      [31m-[0m[0m content_sha1         = "1e43417d9fd1ef6da273ce4cb6754c072f7bbc88" [90m-> null[0m[0m
+      [31m-[0m[0m content_sha256       = "29d3a5d8060c9ff835c5da37a0d2b4c5419da2c5ff040e36cae3c6db8d116a8c" [90m-> null[0m[0m
+      [31m-[0m[0m content_sha512       = "4446b09842e95c44c0bb35e0043ab80a1e184a3f03e8c35839882c6deaea99193fb349b632fc2c2d3751c50d4178e7ec8d54da30fdaa4be624407d82cbde991f" [90m-> null[0m[0m
+      [31m-[0m[0m directory_permission = "0777" [90m-> null[0m[0m
+      [31m-[0m[0m file_permission      = "0777" [90m-> null[0m[0m
+      [31m-[0m[0m filename             = "./devops-worker.conf" [90m-> null[0m[0m
+      [31m-[0m[0m id                   = "1e43417d9fd1ef6da273ce4cb6754c072f7bbc88" [90m-> null[0m[0m
+    }
+
+[1mPlan:[0m 0 to add, 0 to change, 4 to destroy.
+[0m
+Changes to Outputs:
+  [31m-[0m[0m count_of_files = 4 [90m-> null[0m[0m
+  [31m-[0m[0m files          = [
+      [31m-[0m[0m "./devops-api.conf",
+      [31m-[0m[0m "./devops-web.conf",
+      [31m-[0m[0m "./devops-worker.conf",
+      [31m-[0m[0m "./devops-manifest.txt",
+    ] [90m-> null[0m[0m
+[0m[1mmodule.app.local_file.manifest: Destroying... [id=20ed62db50d9cdfc7efda4fc7d6d54dfe0526f7b][0m[0m
+[0m[1mmodule.app.local_file.manifest: Destruction complete after 0s[0m
+[0m[1mmodule.app.local_file.service["worker"]: Destroying... [id=1e43417d9fd1ef6da273ce4cb6754c072f7bbc88][0m[0m
+[0m[1mmodule.app.local_file.service["web"]: Destroying... [id=d5612e6465db39eb3eee4d7a0b5d4fb4e4cf8aee][0m[0m
+[0m[1mmodule.app.local_file.service["api"]: Destroying... [id=1438457206a47956d310960f26246c7ddbd0b448][0m[0m
+[0m[1mmodule.app.local_file.service["web"]: Destruction complete after 0s[0m
+[0m[1mmodule.app.local_file.service["worker"]: Destruction complete after 0s[0m
+[0m[1mmodule.app.local_file.service["api"]: Destruction complete after 0s[0m
+[0m[1m[32m
+Destroy complete! Resources: 4 destroyed.
+[0m+ ls 'devops-*'
++ head -3
+ls: cannot access 'devops-*': No such file or directory
++ true
