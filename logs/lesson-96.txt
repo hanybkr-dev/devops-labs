@@ -1,0 +1,211 @@
+=== lesson: 96 ===
+=== dir: labs/lesson-96 ===
+=== commands ===
+docker build -f Dockerfile.multistage -t demo:multi .; docker run -d --name multi -p 8083:8080 demo:multi; for i in $(seq 1 30); do curl -s -o /dev/null localhost:8083 && break; sleep 1; done; curl -s localhost:8083 | head -2; docker exec multi id; docker rm -f multi
+=== output ===
++ docker build -f Dockerfile.multistage -t demo:multi .
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.multistage
+#1 transferring dockerfile: 290B done
+#1 DONE 0.0s
+
+#2 [auth] library/node:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [auth] library/nginx:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/node:20-alpine
+#4 ...
+
+#5 [internal] load metadata for docker.io/library/nginx:1.27-alpine
+#5 DONE 0.7s
+
+#4 [internal] load metadata for docker.io/library/node:20-alpine
+#4 DONE 0.7s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 64B done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 282B done
+#7 DONE 0.0s
+
+#8 [build 1/4] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#8 resolve docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 done
+#8 sha256:fff4e2c1b189bf87d63ad8bd07f7f4eb288d6f2b6a07a8bb44c60e8c075d2096 445B / 445B 0.1s done
+#8 sha256:b2cbbfe903b0821005780971ddc5892edcc4ce74c5a48d82e1d2b382edac3122 1.26MB / 1.26MB 0.2s done
+#8 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 0B / 43.23MB 0.2s
+#8 sha256:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb 3.86MB / 3.86MB 0.2s done
+#8 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 12.58MB / 43.23MB 0.3s
+#8 extracting sha256:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb 0.1s done
+#8 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 43.23MB / 43.23MB 0.5s
+#8 ...
+
+#9 [stage-1 1/3] FROM docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+#9 resolve docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 done
+#9 sha256:39c2ddfd6010082a4a646e7ca44e95aca9bf3eaebc00f17f7ccc2954004f2a7d 15.52MB / 15.52MB 0.2s done
+#9 sha256:81bd8ed7ec6789b0cb7f1b47ee731c522f6dba83201ec73cd6bca1350f582948 402B / 402B 0.1s done
+#9 sha256:34a64644b756511a2e217f0508e11d1a572085d66cd6dc9a555a082ad49a3102 1.40kB / 1.40kB 0.1s done
+#9 sha256:d7e5070240863957ebb0b5a44a5729963c3462666baa2947d00628cb5f2d5773 955B / 955B 0.1s done
+#9 sha256:197eb75867ef4fcecd4724f17b0972ab0489436860a594a9445f8eaff8155053 1.21kB / 1.21kB 0.3s done
+#9 sha256:b464cfdf2a6319875aeb27359ec549790ce14d8214fcb16ef915e4530e5ed235 629B / 629B 0.3s done
+#9 sha256:61ca4f733c802afd9e05a32f0de0361b6d713b8b53292dc15fb093229f648674 1.79MB / 1.79MB 0.2s done
+#9 sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870 3.64MB / 3.64MB 0.1s done
+#9 extracting sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870 0.1s done
+#9 DONE 0.8s
+
+#8 [build 1/4] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#8 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 43.23MB / 43.23MB 0.6s done
+#8 extracting sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287
+#8 ...
+
+#9 [stage-1 1/3] FROM docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+#9 extracting sha256:61ca4f733c802afd9e05a32f0de0361b6d713b8b53292dc15fb093229f648674 0.1s done
+#9 extracting sha256:b464cfdf2a6319875aeb27359ec549790ce14d8214fcb16ef915e4530e5ed235 done
+#9 DONE 0.9s
+
+#9 [stage-1 1/3] FROM docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+#9 extracting sha256:d7e5070240863957ebb0b5a44a5729963c3462666baa2947d00628cb5f2d5773 done
+#9 extracting sha256:81bd8ed7ec6789b0cb7f1b47ee731c522f6dba83201ec73cd6bca1350f582948 done
+#9 extracting sha256:197eb75867ef4fcecd4724f17b0972ab0489436860a594a9445f8eaff8155053 done
+#9 extracting sha256:34a64644b756511a2e217f0508e11d1a572085d66cd6dc9a555a082ad49a3102 done
+#9 extracting sha256:39c2ddfd6010082a4a646e7ca44e95aca9bf3eaebc00f17f7ccc2954004f2a7d
+#9 extracting sha256:39c2ddfd6010082a4a646e7ca44e95aca9bf3eaebc00f17f7ccc2954004f2a7d 0.3s done
+#9 DONE 1.2s
+
+#8 [build 1/4] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#8 extracting sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 0.8s done
+#8 DONE 1.5s
+
+#8 [build 1/4] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#8 extracting sha256:b2cbbfe903b0821005780971ddc5892edcc4ce74c5a48d82e1d2b382edac3122 0.0s done
+#8 extracting sha256:fff4e2c1b189bf87d63ad8bd07f7f4eb288d6f2b6a07a8bb44c60e8c075d2096 done
+#8 DONE 1.5s
+
+#10 [build 2/4] WORKDIR /src
+#10 DONE 1.0s
+
+#11 [build 3/4] COPY site/ .
+#11 DONE 0.0s
+
+#12 [build 4/4] RUN echo "بناء الموقع..." && ls -la
+#12 0.131 بناء الموقع...
+#12 0.132 total 12
+#12 0.133 drwxr-xr-x    1 root     root          4096 Dec 12 22:01 .
+#12 0.133 drwxr-xr-x    1 root     root          4096 Dec 12 22:01 ..
+#12 0.133 -rw-r--r--    1 root     root           210 Dec 12 22:01 index.html
+#12 DONE 0.1s
+
+#13 [stage-1 2/3] COPY --from=build /src /usr/share/nginx/html
+#13 DONE 0.0s
+
+#14 [stage-1 3/3] RUN chown -R nginx:nginx /usr/share/nginx/html
+#14 DONE 0.1s
+
+#15 exporting to image
+#15 exporting layers 0.0s done
+#15 exporting manifest sha256:02f439ca5461ac00369761ebf9d1b6f38112fda9eef1b9480b5066f9d1e18867 done
+#15 exporting config sha256:302ac5ab9047aceb88ac5c58ba237194505c0b97ca2f3d8f5d113630f5dba2c4 done
+#15 exporting attestation manifest sha256:ed46a892734b4e2a9fe8bccdb41f80dec4c49a904587d11ff2018367620e45ae done
+#15 exporting manifest list sha256:c041ba3d38b4d55faff67225abd3d81bce7bbc017e9de444ac641837d3c8cf95 done
+#15 naming to docker.io/library/demo:multi done
+#15 unpacking to docker.io/library/demo:multi 0.0s done
+#15 DONE 0.1s
++ docker run -d --name multi -p 8083:8080 demo:multi
+228cf103db370f56c9cbe3b3d91b107545ac63f46a9a9cb0aecfc7bb7547c11a
+++ seq 1 30
++ for i in $(seq 1 30)
++ curl -s -o /dev/null localhost:8083
++ sleep 1
++ for i in $(seq 1 30)
++ curl -s -o /dev/null localhost:8083
++ sleep 1
++ for i in $(seq 1 30)
++ curl -s -o /dev/null localhost:8083
++ sleep 1
++ for i in $(seq 1 30)
++ curl -s -o /dev/null localhost:8083
++ sleep 1
++ for i in $(seq 1 30)
++ curl -s -o /dev/null localhost:8083
++ sleep 1
++ for i in $(seq 1 30)
++ curl -s -o /dev/null localhost:8083
++ sleep 1
++ for i in $(seq 1 30)
++ curl -s -o /dev/null localhost:8083
++ sleep 1
++ for i in $(seq 1 30)
++ curl -s -o /dev/null localhost:8083
++ sleep 1
++ for i in $(seq 1 30)
++ curl -s -o /dev/null localhost:8083
++ sleep 1
++ for i in $(seq 1 30)
++ curl -s -o /dev/null localhost:8083
++ sleep 1
++ for i in $(seq 1 30)
++ curl -s -o /dev/null localhost:8083
++ sleep 1
++ for i in $(seq 1 30)
++ curl -s -o /dev/null localhost:8083
++ sleep 1
++ for i in $(seq 1 30)
++ curl -s -o /dev/null localhost:8083
++ sleep 1
++ for i in $(seq 1 30)
++ curl -s -o /dev/null localhost:8083
++ sleep 1
++ for i in $(seq 1 30)
++ curl -s -o /dev/null localhost:8083
++ sleep 1
++ for i in $(seq 1 30)
++ curl -s -o /dev/null localhost:8083
++ sleep 1
++ for i in $(seq 1 30)
++ curl -s -o /dev/null localhost:8083
++ sleep 1
++ for i in $(seq 1 30)
++ curl -s -o /dev/null localhost:8083
++ sleep 1
++ for i in $(seq 1 30)
++ curl -s -o /dev/null localhost:8083
++ sleep 1
++ for i in $(seq 1 30)
++ curl -s -o /dev/null localhost:8083
++ sleep 1
++ for i in $(seq 1 30)
++ curl -s -o /dev/null localhost:8083
++ sleep 1
++ for i in $(seq 1 30)
++ curl -s -o /dev/null localhost:8083
++ sleep 1
++ for i in $(seq 1 30)
++ curl -s -o /dev/null localhost:8083
++ sleep 1
++ for i in $(seq 1 30)
++ curl -s -o /dev/null localhost:8083
++ sleep 1
++ for i in $(seq 1 30)
++ curl -s -o /dev/null localhost:8083
++ sleep 1
++ for i in $(seq 1 30)
++ curl -s -o /dev/null localhost:8083
++ sleep 1
++ for i in $(seq 1 30)
++ curl -s -o /dev/null localhost:8083
++ sleep 1
++ for i in $(seq 1 30)
++ curl -s -o /dev/null localhost:8083
++ sleep 1
++ for i in $(seq 1 30)
++ curl -s -o /dev/null localhost:8083
++ sleep 1
++ for i in $(seq 1 30)
++ curl -s -o /dev/null localhost:8083
++ sleep 1
++ curl -s localhost:8083
++ head -2
