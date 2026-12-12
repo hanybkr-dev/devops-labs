@@ -1,0 +1,88 @@
+=== lesson: 107 ===
+=== dir: labs/k8s ===
+=== commands ===
+kind create cluster --name demo --wait 150s; kubectl create deployment web --image=nginx:1.27-alpine --replicas=2; sleep 6; kubectl apply -f 107-bad-image.yaml; sleep 10; kubectl get pods; kubectl describe pod -l app=bad-image | tail -8; kubectl apply -f 107-bad-probe.yaml; sleep 20; kubectl get pods; kubectl describe pod -l app=bad-probe | grep -A3 -E 'Readiness|Warning' | head -10; kubectl logs -l app=web --tail=5; kubectl exec deploy/web -- nginx -v; kubectl get events --sort-by=.lastTimestamp | tail -6
+=== output ===
++ kind create cluster --name demo --wait 150s
+Creating cluster "demo" ...
+ • Ensuring node image (kindest/node:v1.37.0) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.37.0) 🖼️
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Waiting ≤ 2m30s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 2m30s for control-plane = Ready ⏳
+ • Ready after 17s 💚
+Set kubectl context to "kind-demo"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-demo
+
+Have a question, bug, or feature request? Let us know! https://kind.sigs.k8s.io/#community 🙂
++ kubectl create deployment web --image=nginx:1.27-alpine --replicas=2
+deployment.apps/web created
++ sleep 6
++ kubectl apply -f 107-bad-image.yaml
+deployment.apps/bad-image created
++ sleep 10
++ kubectl get pods
+NAME                         READY   STATUS         RESTARTS   AGE
+bad-image-784d546866-hkc7b   0/1     ErrImagePull   0          10s
+web-7c6cdd646-9vxvd          1/1     Running        0          16s
+web-7c6cdd646-cpntl          1/1     Running        0          16s
++ kubectl describe pod -l app=bad-image
++ tail -8
+  Type     Reason     Age   From               Message
+  ----     ------     ----  ----               -------
+  Normal   Scheduled  10s   default-scheduler  Successfully assigned default/bad-image-784d546866-hkc7b to demo-control-plane
+  Normal   Pulling    10s   kubelet            spec.containers{web}: Pulling image "nginx:this-tag-does-not-exist"
+  Warning  Failed     9s    kubelet            spec.containers{web}: Failed to pull image "nginx:this-tag-does-not-exist": rpc error: code = NotFound desc = failed to pull and unpack image "docker.io/library/nginx:this-tag-does-not-exist": failed to resolve reference "docker.io/library/nginx:this-tag-does-not-exist": docker.io/library/nginx:this-tag-does-not-exist: not found
+  Warning  Failed     9s    kubelet            spec.containers{web}: Error: ErrImagePull
+  Normal   BackOff    9s    kubelet            spec.containers{web}: Back-off pulling image "nginx:this-tag-does-not-exist"
+  Warning  Failed     9s    kubelet            spec.containers{web}: Error: ImagePullBackOff
++ kubectl apply -f 107-bad-probe.yaml
+deployment.apps/bad-probe created
++ sleep 20
++ kubectl get pods
+NAME                         READY   STATUS         RESTARTS   AGE
+bad-image-784d546866-hkc7b   0/1     ErrImagePull   0          30s
+bad-probe-79f566475-fbdgv    0/1     Running        0          20s
+web-7c6cdd646-9vxvd          1/1     Running        0          36s
+web-7c6cdd646-cpntl          1/1     Running        0          36s
++ kubectl describe pod -l app=bad-probe
++ grep -A3 -E 'Readiness|Warning'
++ head -10
+    Readiness:      http-get http://:80/does-not-exist delay=2s timeout=1s period=3s successThreshold=1 failureThreshold=2
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-x7klq (ro)
+--
+  Warning  Unhealthy  1s (x6 over 16s)  kubelet            spec.containers{web}: Readiness probe failed: HTTP probe failed with statuscode: 404
++ kubectl logs -l app=web --tail=5
+2026/12/12 22:54:41 [notice] 1#1: start worker processes
+2026/12/12 22:54:41 [notice] 1#1: start worker process 37
+2026/12/12 22:54:41 [notice] 1#1: start worker process 38
+2026/12/12 22:54:41 [notice] 1#1: start worker process 39
+2026/12/12 22:54:41 [notice] 1#1: start worker process 40
+2026/12/12 22:54:41 [notice] 1#1: start worker processes
+2026/12/12 22:54:41 [notice] 1#1: start worker process 37
+2026/12/12 22:54:41 [notice] 1#1: start worker process 38
+2026/12/12 22:54:41 [notice] 1#1: start worker process 39
+2026/12/12 22:54:41 [notice] 1#1: start worker process 40
++ kubectl exec deploy/web -- nginx -v
+nginx version: nginx/1.27.5
++ kubectl get events --sort-by=.lastTimestamp
++ tail -6
+17s         Warning   Failed                    pod/bad-image-784d546866-hkc7b    Error: ErrImagePull
+17s         Warning   Failed                    pod/bad-image-784d546866-hkc7b    Failed to pull image "nginx:this-tag-does-not-exist": rpc error: code = NotFound desc = failed to pull and unpack image "docker.io/library/nginx:this-tag-does-not-exist": failed to resolve reference "docker.io/library/nginx:this-tag-does-not-exist": docker.io/library/nginx:this-tag-does-not-exist: not found
+17s         Normal    Pulling                   pod/bad-image-784d546866-hkc7b    Pulling image "nginx:this-tag-does-not-exist"
+2s          Warning   Unhealthy                 pod/bad-probe-79f566475-fbdgv     Readiness probe failed: HTTP probe failed with statuscode: 404
+2s          Warning   Failed                    pod/bad-image-784d546866-hkc7b    Error: ImagePullBackOff
+2s          Normal    BackOff                   pod/bad-image-784d546866-hkc7b    Back-off pulling image "nginx:this-tag-does-not-exist"
