@@ -3,8 +3,6 @@ WORKDIR /src
 COPY site/ .
 RUN echo "بناء الموقع..." && ls -la
 
-FROM nginx:1.27-alpine
+FROM nginxinc/nginx-unprivileged:1.27-alpine
 COPY --from=build /src /usr/share/nginx/html
-RUN chown -R nginx:nginx /usr/share/nginx/html
-USER nginx
 EXPOSE 8080
