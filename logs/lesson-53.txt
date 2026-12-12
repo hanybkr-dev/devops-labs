@@ -1,0 +1,23 @@
++ journalctl -u demo --no-pager
++ tail -5
+Dec 12 22:26:24 runnervm5g69j systemd[1]: Started demo.service - Demo web service for DevOps course.
+Dec 12 22:26:26 runnervm5g69j python3[2385]: 127.0.0.1 - - [12/Dec/2026 22:26:26] "GET / HTTP/1.1" 200 -
++ journalctl -u demo --since '10 min ago' --no-pager
++ wc -l
+2
++ sudo systemctl restart demo
++ sleep 2
++ journalctl -u demo -n 4 --no-pager
+Dec 12 22:26:26 runnervm5g69j systemd[1]: Stopping demo.service - Demo web service for DevOps course...
+Dec 12 22:26:26 runnervm5g69j systemd[1]: demo.service: Deactivated successfully.
+Dec 12 22:26:26 runnervm5g69j systemd[1]: Stopped demo.service - Demo web service for DevOps course.
+Dec 12 22:26:26 runnervm5g69j systemd[1]: Started demo.service - Demo web service for DevOps course.
++ journalctl -p err -b --no-pager
++ tail -5
+Dec 12 22:15:52 runnervm5g69j (udev-worker)[800]: nvme0n1p14: /etc/udev/rules.d/99-readahead.rules:1 ATTR{queue/read_ahead_kb}="128": Could not chase sysfs attribute "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/7ad35d50-c05b-47ab-b3a0-56a9a845852b/pcic05b:00/c05b:00:00.0/nvme/nvme0/nvme0n1/nvme0n1p14/queue/read_ahead_kb", ignoring: No such file or directory
+Dec 12 22:15:53 runnervm5g69j kernel: ephemeral0: Can't lookup blockdev
+Dec 12 22:15:54 runnervm5g69j kernel: ephemeral0: Can't lookup blockdev
+Dec 12 22:15:54 runnervm5g69j systemd[1]: Failed to mount mnt.mount - /mnt.
+Dec 12 22:17:23 runnervm5g69j systemd[1]: Timed out waiting for device dev-disk-cloud-azure_resource\x2dpart1.device - /dev/disk/cloud/azure_resource-part1.
++ journalctl --disk-usage
+Archived and active journals take up 24M in the file system.

@@ -1,0 +1,38 @@
++ sudo mkdir -p /opt/demo
++ echo 'hello from systemd service'
++ sudo tee /opt/demo/index.html
+hello from systemd service
++ sudo cp demo.service /etc/systemd/system/demo.service
++ sudo systemctl daemon-reload
++ sudo systemctl start demo
++ sleep 2
++ systemctl is-active demo
+active
++ sudo systemctl status demo --no-pager
++ head -8
+● demo.service - Demo web service for DevOps course
+     Loaded: loaded (/etc/systemd/system/demo.service; disabled; preset: enabled)
+     Active: active (running) since Sat 2026-12-12 22:26:24 UTC; 2s ago
+ Invocation: bcf08bb44c264355a49459bf1f3dad4c
+   Main PID: 2385 (python3)
+      Tasks: 1 (limit: 17436)
+     Memory: 11.9M (peak: 11.9M)
+        CPU: 60ms
++ curl -s localhost:8080
+hello from systemd service
++ systemctl cat demo
++ head -14
+# /etc/systemd/system/demo.service
+[Unit]
+Description=Demo web service for DevOps course
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/opt/demo
+ExecStart=/usr/bin/python3 -m http.server 8080
+Restart=on-failure
+RestartSec=3
+
+[Install]

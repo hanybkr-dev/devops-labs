@@ -1,33 +1,310 @@
 === lesson: server-level ===
 === dir: labs/server-level ===
 === commands ===
-docker version
+bash run-all.sh
 === output ===
-+ docker version
-Client: Docker Engine - Community
- Version:           29.4.2
- API version:       1.54
- Go version:        go1.26.2
- Git commit:        055a478
- Built:             Fri May  1 10:24:04 2026
- OS/Arch:           linux/amd64
- Context:           default
++ bash run-all.sh
+working dir: /home/runner/work/devops-labs/devops-labs/labs/server-level
+broken.service
+demo-hardened.service
+demo-task.service
+demo-task.sh
+demo-task.timer
+demo.service
+run-all.sh
+site.conf
++ systemctl --version
++ head -2
+systemd 259 (259.9-0ubuntu0.1)
++PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE
++ ps -p 1 -o comm=
+systemd
++ systemctl is-system-running
+degraded
++ true
++ systemctl list-units --type=service --state=running --no-pager
++ head -8
+  UNIT                         LOAD   ACTIVE SUB     DESCRIPTION
+  chrony.service               loaded active running chrony, an NTP client/server
+  containerd.service           loaded active running containerd container runtime
+  cron.service                 loaded active running Regular background program processing daemon
+  dbus.service                 loaded active running D-Bus System Message Bus
+  docker.service               loaded active running Docker Application Container Engine
+  getty@tty1.service           loaded active running Getty on tty1
+  hosted-compute-agent.service loaded active running Job that runs the Hosted Compute Agent
++ systemctl status systemd-journald --no-pager
++ head -8
+● systemd-journald.service - Journal Service
+     Loaded: loaded (/usr/lib/systemd/system/systemd-journald.service; static)
+    Drop-In: /usr/lib/systemd/system/systemd-journald.service.d
+             └─nice.conf
+     Active: active (running) since Sat 2026-12-12 22:15:46 UTC; 10min ago
+ Invocation: e555636d7fcd4732a6b054dc3726989c
+TriggeredBy: ● systemd-journald.socket
+             ● systemd-journald-dev-log.socket
++ systemctl is-enabled systemd-journald
+static
++ systemctl is-active systemd-journald
+active
++ sudo mkdir -p /opt/demo
++ echo 'hello from systemd service'
++ sudo tee /opt/demo/index.html
+hello from systemd service
++ sudo cp demo.service /etc/systemd/system/demo.service
++ sudo systemctl daemon-reload
++ sudo systemctl start demo
++ sleep 2
++ systemctl is-active demo
+active
++ sudo systemctl status demo --no-pager
++ head -8
+● demo.service - Demo web service for DevOps course
+     Loaded: loaded (/etc/systemd/system/demo.service; disabled; preset: enabled)
+     Active: active (running) since Sat 2026-12-12 22:26:24 UTC; 2s ago
+ Invocation: bcf08bb44c264355a49459bf1f3dad4c
+   Main PID: 2385 (python3)
+      Tasks: 1 (limit: 17436)
+     Memory: 11.9M (peak: 11.9M)
+        CPU: 60ms
++ curl -s localhost:8080
+hello from systemd service
++ systemctl cat demo
++ head -14
+# /etc/systemd/system/demo.service
+[Unit]
+Description=Demo web service for DevOps course
+After=network.target
 
-Server: Docker Engine - Community
- Engine:
-  Version:          29.4.2
-  API version:      1.54 (minimum version 1.40)
-  Go version:       go1.26.2
-  Git commit:       d329809
-  Built:            Fri May  1 10:24:04 2026
-  OS/Arch:          linux/amd64
-  Experimental:     false
- containerd:
-  Version:          v2.4.2
-  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
- runc:
-  Version:          1.5.3
-  GitCommit:        v1.5.3-0-g46365c62
- docker-init:
-  Version:          0.19.0
-  GitCommit:        de40ad0
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/opt/demo
+ExecStart=/usr/bin/python3 -m http.server 8080
+Restart=on-failure
+RestartSec=3
+
+[Install]
++ journalctl -u demo --no-pager
++ tail -5
+Dec 12 22:26:24 runnervm5g69j systemd[1]: Started demo.service - Demo web service for DevOps course.
+Dec 12 22:26:26 runnervm5g69j python3[2385]: 127.0.0.1 - - [12/Dec/2026 22:26:26] "GET / HTTP/1.1" 200 -
++ journalctl -u demo --since '10 min ago' --no-pager
++ wc -l
+2
++ sudo systemctl restart demo
++ sleep 2
++ journalctl -u demo -n 4 --no-pager
+Dec 12 22:26:26 runnervm5g69j systemd[1]: Stopping demo.service - Demo web service for DevOps course...
+Dec 12 22:26:26 runnervm5g69j systemd[1]: demo.service: Deactivated successfully.
+Dec 12 22:26:26 runnervm5g69j systemd[1]: Stopped demo.service - Demo web service for DevOps course.
+Dec 12 22:26:26 runnervm5g69j systemd[1]: Started demo.service - Demo web service for DevOps course.
++ journalctl -p err -b --no-pager
++ tail -5
+Dec 12 22:15:52 runnervm5g69j (udev-worker)[800]: nvme0n1p14: /etc/udev/rules.d/99-readahead.rules:1 ATTR{queue/read_ahead_kb}="128": Could not chase sysfs attribute "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/7ad35d50-c05b-47ab-b3a0-56a9a845852b/pcic05b:00/c05b:00:00.0/nvme/nvme0/nvme0n1/nvme0n1p14/queue/read_ahead_kb", ignoring: No such file or directory
+Dec 12 22:15:53 runnervm5g69j kernel: ephemeral0: Can't lookup blockdev
+Dec 12 22:15:54 runnervm5g69j kernel: ephemeral0: Can't lookup blockdev
+Dec 12 22:15:54 runnervm5g69j systemd[1]: Failed to mount mnt.mount - /mnt.
+Dec 12 22:17:23 runnervm5g69j systemd[1]: Timed out waiting for device dev-disk-cloud-azure_resource\x2dpart1.device - /dev/disk/cloud/azure_resource-part1.
++ journalctl --disk-usage
+Archived and active journals take up 24M in the file system.
++ sudo systemctl enable demo
++ head -3
+Created symlink '/etc/systemd/system/multi-user.target.wants/demo.service' → '/etc/systemd/system/demo.service'.
++ systemctl is-enabled demo
+enabled
++ ls -l /etc/systemd/system/multi-user.target.wants/demo.service
+lrwxrwxrwx 1 root root 32 Dec 12 22:26 /etc/systemd/system/multi-user.target.wants/demo.service -> /etc/systemd/system/demo.service
++ sudo cp demo-task.sh /usr/local/bin/demo-task.sh
++ sudo chmod +x /usr/local/bin/demo-task.sh
++ sudo cp demo-task.service demo-task.timer /etc/systemd/system/
++ sudo systemctl daemon-reload
++ sudo systemctl start demo-task.timer
++ sleep 2
++ systemctl list-timers --all --no-pager
++ head -6
+NEXT                            LEFT LAST                           PASSED UNIT                           ACTIVATES
+Sat 2026-12-12 22:28:29 UTC 1min 57s Sat 2026-12-12 22:26:29 UTC    2s ago demo-task.timer                demo-task.service
+Sat 2026-12-12 22:30:00 UTC 3min 28s Sat 2026-12-12 22:20:04 UTC  6min ago sysstat-collect.timer          sysstat-collect.service
+Sat 2026-12-12 22:30:44 UTC 4min 12s -                                   - systemd-tmpfiles-clean.timer   systemd-tmpfiles-clean.service
+Sat 2026-12-12 22:39:00 UTC    12min Sat 2026-12-12 22:15:54 UTC 10min ago phpsessionclean.timer          phpsessionclean.service
+Sun 2026-12-13 00:00:00 UTC 1h 33min Sat 2026-12-12 22:15:54 UTC 10min ago dpkg-db-backup.timer           dpkg-db-backup.service
++ sudo systemctl start demo-task.service
++ sleep 1
++ systemctl status demo-task --no-pager
++ head -8
+○ demo-task.service - Demo periodic task
+     Loaded: loaded (/etc/systemd/system/demo-task.service; static)
+     Active: inactive (dead) since Sat 2026-12-12 22:26:31 UTC; 1s ago
+ Invocation: c6c12c2af4c6439a8a51de2b560e5f9e
+TriggeredBy: ● demo-task.timer
+    Process: 2587 ExecStart=/usr/local/bin/demo-task.sh (code=exited, status=0/SUCCESS)
+   Main PID: 2587 (code=exited, status=0/SUCCESS)
+   Mem peak: 2.3M
++ journalctl -u demo-task --no-pager
++ tail -4
+Dec 12 22:26:31 runnervm5g69j systemd[1]: Starting demo-task.service - Demo periodic task...
+Dec 12 22:26:31 runnervm5g69j demo-task.sh[2587]: 2026-12-12T22:26:31+00:00 demo task ran
+Dec 12 22:26:31 runnervm5g69j systemd[1]: demo-task.service: Deactivated successfully.
+Dec 12 22:26:31 runnervm5g69j systemd[1]: Finished demo-task.service - Demo periodic task.
++ sudo cp demo-hardened.service /etc/systemd/system/demo.service
++ sudo systemctl daemon-reload
++ sudo systemctl restart demo
++ sleep 2
++ systemctl is-active demo
+active
++ ps -o user,pid,cmd -C python3
++ head -3
+USER         PID CMD
+www-data    2675 /usr/bin/python3 -m http.server 8080
++ systemd-analyze verify /etc/systemd/system/demo.service
+/usr/lib/systemd/system/xfs_scrub_all.service:26: Support for option CPUAccounting= has been removed and it is ignored
+/usr/lib/systemd/system/system-xfs_scrub.slice:15: Support for option CPUAccounting= has been removed and it is ignored
+/usr/lib/systemd/system/walinuxagent.service:21: Support for option CPUAccounting= has been removed and it is ignored
++ echo 'verify: OK'
+verify: OK
++ systemd-analyze security demo --no-pager
++ tail -6
+✓ RestrictAddressFamilies=~AF_UNIX                            Service cannot allocate local sockets                              
+✓ RestrictAddressFamilies=~…                                  Service cannot allocate exotic sockets                             
+✓ CapabilityBoundingSet=~CAP_MAC_*                            Service cannot adjust SMACK MAC                                    
+✗ UMask=                                                      Files created by service are world-readable by default                  0.1
+
+→ Overall exposure level for demo.service: 4.9 OK :-)
++ curl -s localhost:8080
+hello from systemd service
++ sudo apt-get install -y -q nginx
++ systemctl is-active nginx
+inactive
++ sudo mkdir -p /var/www/demo
++ echo '<h1>موقع على nginx</h1>'
++ sudo tee /var/www/demo/index.html
+<h1>موقع على nginx</h1>
++ sudo cp site.conf /etc/nginx/sites-available/demo.conf
++ sudo ln -sf /etc/nginx/sites-available/demo.conf /etc/nginx/sites-enabled/demo.conf
++ sudo nginx -t
+2026/12/12 22:26:39 [warn] 2714#2714: conflicting server name "_" on 0.0.0.0:80, ignored
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
++ sudo systemctl reload nginx
+nginx.service is not active, cannot reload.
++ sleep 2
++ systemctl is-active nginx
+inactive
++ curl -s localhost/
++ head -3
++ curl -s -o /dev/null -w 'proxy=%{http_code}\n' localhost/api/
+proxy=000
++ sudo systemctl status nginx --no-pager
++ head -6
+○ nginx.service - A high performance web server and a reverse proxy server
+     Loaded: loaded (/usr/lib/systemd/system/nginx.service; disabled; preset: enabled)
+     Active: inactive (dead)
+       Docs: man:nginx(8)
+
+Dec 12 22:26:39 runnervm5g69j systemd[1]: nginx.service: Unit cannot be reloaded because it is inactive.
++ sudo cp broken.service /etc/systemd/system/broken.service
++ sudo systemctl daemon-reload
++ sudo systemctl start broken
++ sleep 3
++ systemctl is-active broken
+activating
++ true
++ systemctl status broken --no-pager
++ head -10
+● broken.service - Broken demo service
+     Loaded: loaded (/etc/systemd/system/broken.service; static)
+     Active: activating (auto-restart) (Result: exit-code) since Sat 2026-12-12 22:26:43 UTC; 825ms ago
+ Invocation: 9fce34a7abbc42fdad9b9ee15ff006a7
+    Process: 2807 ExecStart=/usr/local/bin/does-not-exist.sh (code=exited, status=203/EXEC)
+   Main PID: 2807 (code=exited, status=203/EXEC)
+   Mem peak: 1.9M
+        CPU: 5ms
++ journalctl -u broken --no-pager
++ tail -5
+Dec 12 22:26:43 runnervm5g69j systemd[1]: Started broken.service - Broken demo service.
+Dec 12 22:26:43 runnervm5g69j (does-not-exist.sh)[2807]: broken.service: Unable to locate executable '/usr/local/bin/does-not-exist.sh': No such file or directory
+Dec 12 22:26:43 runnervm5g69j (does-not-exist.sh)[2807]: broken.service: Failed at step EXEC spawning /usr/local/bin/does-not-exist.sh: No such file or directory
+Dec 12 22:26:43 runnervm5g69j systemd[1]: broken.service: Main process exited, code=exited, status=203/EXEC
+Dec 12 22:26:43 runnervm5g69j systemd[1]: broken.service: Failed with result 'exit-code'.
++ systemctl --failed --no-pager
+  UNIT      LOAD   ACTIVE SUB    DESCRIPTION
+● mnt.mount loaded failed failed /mnt
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+1 loaded units listed.
++ ss -lntp
++ head -6
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      4096   127.0.0.53%lo:53        0.0.0.0:*          
+LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*          
+LISTEN 0      5            0.0.0.0:8080      0.0.0.0:*          
+LISTEN 0      4096      127.0.0.54:53        0.0.0.0:*          
+LISTEN 0      4096            [::]:22           [::]:*          
++ sudo systemctl reset-failed broken
++ systemctl --failed --no-pager
++ head -3
+  UNIT      LOAD   ACTIVE SUB    DESCRIPTION
+● mnt.mount loaded failed failed /mnt
+
++ systemctl is-active demo nginx
+active
+inactive
++ systemctl is-enabled demo demo-task.timer
+enabled
+disabled
++ curl -s -o /dev/null -w 'app=%{http_code}\n' localhost:8080
+app=200
++ curl -s -o /dev/null -w 'nginx=%{http_code}\n' localhost/
+nginx=000
++ systemctl list-timers demo-task.timer --no-pager
++ head -3
+NEXT                            LEFT LAST                         PASSED UNIT            ACTIVATES
+Sat 2026-12-12 22:28:31 UTC 1min 46s Sat 2026-12-12 22:26:29 UTC 15s ago demo-task.timer demo-task.service
+
++ journalctl -u demo --since '15 min ago' --no-pager
++ tail -3
+Dec 12 22:26:32 runnervm5g69j systemd[1]: Started demo.service - Demo web service (hardened).
+Dec 12 22:26:35 runnervm5g69j python3[2675]: 127.0.0.1 - - [12/Dec/2026 22:26:35] "GET / HTTP/1.1" 200 -
+Dec 12 22:26:44 runnervm5g69j python3[2675]: 127.0.0.1 - - [12/Dec/2026 22:26:44] "GET / HTTP/1.1" 200 -
++ systemd-analyze security demo --no-pager
++ tail -3
+✗ UMask=                                                      Files created by service are world-readable by default                  0.1
+
+→ Overall exposure level for demo.service: 4.9 OK :-)
++ sudo systemctl restart demo
++ sleep 3
++ systemctl is-active demo
+active
++ curl -s -o /dev/null -w 'after_restart=%{http_code}\n' localhost:8080
+after_restart=200
+=== log files ===
+total 156
+-rw-r--r-- 1 runner runner   867 Dec 12 22:26 lesson-00.txt
+-rw-r--r-- 1 runner runner  1755 Dec 12 22:26 lesson-51.txt
+-rw-r--r-- 1 runner runner  1041 Dec 12 22:26 lesson-52.txt
+-rw-r--r-- 1 runner runner  1661 Dec 12 22:26 lesson-53.txt
+-rw-r--r-- 1 runner runner  2370 Dec 12 22:26 lesson-54.txt
+-rw-r--r-- 1 runner runner  1433 Dec 12 22:26 lesson-55.txt
+-rw-r--r-- 1 runner runner  1191 Dec 12 22:26 lesson-56.txt
+-rw-r--r-- 1 runner runner  2277 Dec 12 22:26 lesson-57.txt
+-rw-r--r-- 1 runner runner  1299 Dec 12 22:26 lesson-58.txt
+-rw-r--r-- 1 runner runner  3043 Dec 12 22:26 lesson-91.txt
+-rw-r--r-- 1 runner runner  6944 Dec 12 22:26 lesson-92.txt
+-rw-r--r-- 1 runner runner  1222 Dec 12 22:26 lesson-93.txt
+-rw-r--r-- 1 runner runner  1644 Dec 12 22:26 lesson-94.txt
+-rw-r--r-- 1 runner runner 10069 Dec 12 22:26 lesson-95.txt
+-rw-r--r-- 1 runner runner  7257 Dec 12 22:26 lesson-96-fail.txt
+-rw-r--r-- 1 runner runner  7284 Dec 12 22:26 lesson-96-fixed.txt
+-rw-r--r-- 1 runner runner  8599 Dec 12 22:26 lesson-96.txt
+-rw-r--r-- 1 runner runner  2601 Dec 12 22:26 lesson-97.txt
+-rw-r--r-- 1 runner runner 10286 Dec 12 22:26 lesson-98.txt
+-rw-r--r-- 1 runner runner   603 Dec 12 22:26 lesson-probe-1.txt
+-rw-r--r-- 1 runner runner  1771 Dec 12 22:26 lesson-probe-2.txt
+-rw-r--r-- 1 runner runner  1833 Dec 12 22:26 lesson-probe-2b.txt
+-rw-r--r-- 1 runner runner  1046 Dec 12 22:26 lesson-probe-2c.txt
+-rw-r--r-- 1 runner runner  4015 Dec 12 22:26 lesson-probe-3.txt
+-rw-r--r-- 1 runner runner  5585 Dec 12 22:26 lesson-probe-4.txt
+-rw-r--r-- 1 runner runner 13362 Dec 12 22:26 lesson-server-level.txt

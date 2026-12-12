@@ -1,0 +1,26 @@
++ sudo cp demo-hardened.service /etc/systemd/system/demo.service
++ sudo systemctl daemon-reload
++ sudo systemctl restart demo
++ sleep 2
++ systemctl is-active demo
+active
++ ps -o user,pid,cmd -C python3
++ head -3
+USER         PID CMD
+www-data    2675 /usr/bin/python3 -m http.server 8080
++ systemd-analyze verify /etc/systemd/system/demo.service
+/usr/lib/systemd/system/xfs_scrub_all.service:26: Support for option CPUAccounting= has been removed and it is ignored
+/usr/lib/systemd/system/system-xfs_scrub.slice:15: Support for option CPUAccounting= has been removed and it is ignored
+/usr/lib/systemd/system/walinuxagent.service:21: Support for option CPUAccounting= has been removed and it is ignored
++ echo 'verify: OK'
+verify: OK
++ systemd-analyze security demo --no-pager
++ tail -6
+✓ RestrictAddressFamilies=~AF_UNIX                            Service cannot allocate local sockets                              
+✓ RestrictAddressFamilies=~…                                  Service cannot allocate exotic sockets                             
+✓ CapabilityBoundingSet=~CAP_MAC_*                            Service cannot adjust SMACK MAC                                    
+✗ UMask=                                                      Files created by service are world-readable by default                  0.1
+
+→ Overall exposure level for demo.service: 4.9 OK :-)
++ curl -s localhost:8080
+hello from systemd service

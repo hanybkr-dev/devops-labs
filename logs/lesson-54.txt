@@ -1,0 +1,39 @@
++ sudo systemctl enable demo
++ head -3
+Created symlink '/etc/systemd/system/multi-user.target.wants/demo.service' → '/etc/systemd/system/demo.service'.
++ systemctl is-enabled demo
+enabled
++ ls -l /etc/systemd/system/multi-user.target.wants/demo.service
+lrwxrwxrwx 1 root root 32 Dec 12 22:26 /etc/systemd/system/multi-user.target.wants/demo.service -> /etc/systemd/system/demo.service
++ sudo cp demo-task.sh /usr/local/bin/demo-task.sh
++ sudo chmod +x /usr/local/bin/demo-task.sh
++ sudo cp demo-task.service demo-task.timer /etc/systemd/system/
++ sudo systemctl daemon-reload
++ sudo systemctl start demo-task.timer
++ sleep 2
++ systemctl list-timers --all --no-pager
++ head -6
+NEXT                            LEFT LAST                           PASSED UNIT                           ACTIVATES
+Sat 2026-12-12 22:28:29 UTC 1min 57s Sat 2026-12-12 22:26:29 UTC    2s ago demo-task.timer                demo-task.service
+Sat 2026-12-12 22:30:00 UTC 3min 28s Sat 2026-12-12 22:20:04 UTC  6min ago sysstat-collect.timer          sysstat-collect.service
+Sat 2026-12-12 22:30:44 UTC 4min 12s -                                   - systemd-tmpfiles-clean.timer   systemd-tmpfiles-clean.service
+Sat 2026-12-12 22:39:00 UTC    12min Sat 2026-12-12 22:15:54 UTC 10min ago phpsessionclean.timer          phpsessionclean.service
+Sun 2026-12-13 00:00:00 UTC 1h 33min Sat 2026-12-12 22:15:54 UTC 10min ago dpkg-db-backup.timer           dpkg-db-backup.service
++ sudo systemctl start demo-task.service
++ sleep 1
++ systemctl status demo-task --no-pager
++ head -8
+○ demo-task.service - Demo periodic task
+     Loaded: loaded (/etc/systemd/system/demo-task.service; static)
+     Active: inactive (dead) since Sat 2026-12-12 22:26:31 UTC; 1s ago
+ Invocation: c6c12c2af4c6439a8a51de2b560e5f9e
+TriggeredBy: ● demo-task.timer
+    Process: 2587 ExecStart=/usr/local/bin/demo-task.sh (code=exited, status=0/SUCCESS)
+   Main PID: 2587 (code=exited, status=0/SUCCESS)
+   Mem peak: 2.3M
++ journalctl -u demo-task --no-pager
++ tail -4
+Dec 12 22:26:31 runnervm5g69j systemd[1]: Starting demo-task.service - Demo periodic task...
+Dec 12 22:26:31 runnervm5g69j demo-task.sh[2587]: 2026-12-12T22:26:31+00:00 demo task ran
+Dec 12 22:26:31 runnervm5g69j systemd[1]: demo-task.service: Deactivated successfully.
+Dec 12 22:26:31 runnervm5g69j systemd[1]: Finished demo-task.service - Demo periodic task.
