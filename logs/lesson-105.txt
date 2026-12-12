@@ -1,0 +1,38 @@
+=== lesson: 105 ===
+=== dir: labs/k8s ===
+=== commands ===
+kind create cluster --name demo --wait 150s; kubectl create deployment web --image=nginx:1.27-alpine --replicas=3; sleep 8; kubectl get pods; kubectl set image deployment/web web=nginx:1.26-alpine; kubectl rollout status deployment/web --timeout=120s; kubectl rollout history deployment/web; kubectl set image deployment/web web=nginx:this-tag-does-not-exist; sleep 15; kubectl get pods; kubectl rollout status deployment/web --timeout=20s || true; kubectl rollout undo deployment/web; kubectl rollout status deployment/web --timeout=120s; kubectl get pods
+=== output ===
++ kind create cluster --name demo --wait 150s
+Creating cluster "demo" ...
+ • Ensuring node image (kindest/node:v1.37.0) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.37.0) 🖼️
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Waiting ≤ 2m30s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 2m30s for control-plane = Ready ⏳
+ • Ready after 16s 💚
+Set kubectl context to "kind-demo"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-demo
+
+Not sure what to do next? 😅  Check out https://kind.sigs.k8s.io/docs/user/quick-start/
++ kubectl create deployment web --image=nginx:1.27-alpine --replicas=3
+deployment.apps/web created
++ sleep 8
++ kubectl get pods
+NAME                  READY   STATUS    RESTARTS   AGE
+web-7c6cdd646-c7zlv   1/1     Running   0          8s
+web-7c6cdd646-fvl5j   1/1     Running   0          8s
+web-7c6cdd646-zhn45   1/1     Running   0          8s
++ kubectl set image deployment/web web=nginx:1.26-alpine
+error: unable to find container named "web"
