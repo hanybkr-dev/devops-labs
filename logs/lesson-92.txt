@@ -1,0 +1,124 @@
+=== lesson: 92 ===
+=== dir: labs/lesson-92 ===
+=== commands ===
+docker build -t devops-demo:1.0 .; docker images devops-demo --format 'table {{.Repository}}\t{{.Tag}}\t{{.Size}}'; docker history devops-demo:1.0 --format 'table {{.CreatedBy}}\t{{.Size}}' | head -6; docker run -d --name demo1 -p 8000:8000 devops-demo:1.0; sleep 2; curl -s localhost:8000/health; docker logs demo1 --tail 5; docker rm -f demo1
+=== output ===
++ docker build -t devops-demo:1.0 .
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 200B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 ...
+
+#3 [auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.8s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 368B done
+#5 DONE 0.0s
+
+#6 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 done
+#6 sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 248B / 248B 0.1s done
+#6 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB 0.2s done
+#6 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 0B / 1.29MB 0.2s
+#6 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0B / 29.84MB 0.2s
+#6 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.29MB / 1.29MB 0.2s done
+#6 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.4s done
+#6 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+#6 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0.4s done
+#6 DONE 0.8s
+
+#6 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 extracting sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 0.0s done
+#6 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712
+#6 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 0.2s done
+#6 DONE 1.0s
+
+#6 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 extracting sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 done
+#6 DONE 1.0s
+
+#7 [2/5] WORKDIR /app
+#7 DONE 0.1s
+
+#8 [3/5] COPY requirements.txt .
+#8 DONE 0.0s
+
+#9 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#9 1.077 Collecting flask==3.0.3 (from -r requirements.txt (line 1))
+#9 1.108   Downloading flask-3.0.3-py3-none-any.whl.metadata (3.2 kB)
+#9 1.128 Collecting Werkzeug>=3.0.0 (from flask==3.0.3->-r requirements.txt (line 1))
+#9 1.136   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+#9 1.151 Collecting Jinja2>=3.1.2 (from flask==3.0.3->-r requirements.txt (line 1))
+#9 1.159   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#9 1.171 Collecting itsdangerous>=2.1.2 (from flask==3.0.3->-r requirements.txt (line 1))
+#9 1.178   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#9 1.195 Collecting click>=8.1.3 (from flask==3.0.3->-r requirements.txt (line 1))
+#9 1.203   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#9 1.217 Collecting blinker>=1.6.2 (from flask==3.0.3->-r requirements.txt (line 1))
+#9 1.225   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#9 1.268 Collecting MarkupSafe>=2.0 (from Jinja2>=3.1.2->flask==3.0.3->-r requirements.txt (line 1))
+#9 1.275   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#9 1.286 Downloading flask-3.0.3-py3-none-any.whl (101 kB)
+#9 1.303 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#9 1.311 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#9 1.322 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#9 1.330 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#9 1.338 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+#9 1.347 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#9 1.359 Installing collected packages: MarkupSafe, itsdangerous, click, blinker, Werkzeug, Jinja2, flask
+#9 1.607 Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.4 Werkzeug-3.1.9 blinker-1.9.0 click-8.5.1 flask-3.0.3 itsdangerous-2.2.0
+#9 1.607 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#9 1.663 
+#9 1.663 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#9 1.663 [notice] To update, run: pip install --upgrade pip
+#9 DONE 1.7s
+
+#10 [5/5] COPY app.py .
+#10 DONE 0.0s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 0.4s done
+#11 exporting manifest sha256:5b72fbf2e2e58f69808f82f64438ff15d42a5a4507af5b61e0a014f394f09fb7 done
+#11 exporting config sha256:526a2f97bd6a3ef7ed0743e29287567d32bd0c46542d512edd4e9a8128a53959 done
+#11 exporting attestation manifest sha256:9e5d034c9c304367e33f03d0ada2c9a94772cfb879f3bc9e455b74777180da5f done
+#11 exporting manifest list sha256:81a48434e568a8380049daabad37bb0247d0830143d9edf015be52c1192c260c done
+#11 naming to docker.io/library/devops-demo:1.0 done
+#11 unpacking to docker.io/library/devops-demo:1.0 0.1s done
+#11 DONE 0.5s
++ docker images devops-demo --format 'table {{.Repository}}\t{{.Tag}}\t{{.Size}}'
+REPOSITORY    TAG       SIZE
+devops-demo   1.0       198MB
++ docker history devops-demo:1.0 --format 'table {{.CreatedBy}}\t{{.Size}}'
++ head -6
+CREATED BY                                      SIZE
+CMD ["python" "app.py"]                         0B
+EXPOSE [8000/tcp]                               0B
+COPY app.py . # buildkit                        12.3kB
+RUN /bin/sh -c pip install --no-cache-dir -r…   15.3MB
+COPY requirements.txt . # buildkit              12.3kB
++ docker run -d --name demo1 -p 8000:8000 devops-demo:1.0
+7c06450aa928811aec53bc58878f259da6df98f0dbd0e9f06b97823c05049e90
++ sleep 2
++ curl -s localhost:8000/health
+{"host":"7c06450aa928","status":"ok","version":"1.0"}
++ docker logs demo1 --tail 5
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8000
+ * Running on http://172.17.0.2:8000
+[33mPress CTRL+C to quit[0m
+172.17.0.1 - - [12/Dec/2026 21:52:45] "GET /health HTTP/1.1" 200 -
++ docker rm -f demo1
+demo1
