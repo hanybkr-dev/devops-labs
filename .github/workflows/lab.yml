@@ -7,15 +7,24 @@ on:
         description: 'Docker commands to run (separate several with ; or &&)'
         required: true
         default: 'docker version'
+      dir:
+        description: 'Directory to run in, relative to repo root'
+        required: false
+        default: '.'
 
 jobs:
   lab:
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
       - name: Run lab commands
         env:
           COMMANDS: ${{ inputs.commands }}
+          LABDIR: ${{ inputs.dir }}
         run: |
+          echo "=== dir: $LABDIR ==="
+          cd "$LABDIR"
           echo "=== commands ==="
           echo "$COMMANDS"
           echo "=== output ==="
