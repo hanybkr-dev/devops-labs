@@ -1,0 +1,61 @@
+=== lesson: probe-3 ===
+=== dir: . ===
+=== commands ===
+kubectl version --client --output=yaml | head -5 || echo "kubectl مش موجود"; curl -Lo ./kind https://kind.sigs.k8s.io/dl/v0.24.0/kind-linux-amd64; chmod +x ./kind; ./kind version; ./kind create cluster --name demo --wait 120s; kubectl get nodes -o wide; kubectl get pods -A; ./kind delete cluster --name demo
+=== output ===
++ kubectl version --client --output=yaml
++ head -5
+clientVersion:
+  buildDate: "2026-11-25T10:43:39Z"
+  compiler: gc
+  gitCommit: f81a9c5f95912fd97b7c8aa4966301aeae84a253
+  gitTreeState: clean
++ curl -Lo ./kind https://kind.sigs.k8s.io/dl/v0.24.0/kind-linux-amd64
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100     97 100     97   0      0   5226      0                              0100     97 100     97   0      0   5219      0                              0
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0100  9.46M 100  9.46M   0      0 62.50M      0                              0100  9.46M 100  9.46M   0      0 62.48M      0                              0100  9.46M 100  9.46M   0      0 62.48M      0                              0
++ chmod +x ./kind
++ ./kind version
+kind v0.24.0 go1.22.6 linux/amd64
++ ./kind create cluster --name demo --wait 120s
+Creating cluster "demo" ...
+ • Ensuring node image (kindest/node:v1.31.0) 🖼  ...
+ ✓ Ensuring node image (kindest/node:v1.31.0) 🖼
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Waiting ≤ 2m0s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 2m0s for control-plane = Ready ⏳
+ • Ready after 18s 💚
+Set kubectl context to "kind-demo"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-demo
+
+Thanks for using kind! 😊
++ kubectl get nodes -o wide
+NAME                 STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION   CONTAINER-RUNTIME
+demo-control-plane   Ready    control-plane   22s   v1.31.0   172.18.0.2    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1018-aws   containerd://1.7.18
++ kubectl get pods -A
+NAMESPACE            NAME                                         READY   STATUS              RESTARTS   AGE
+kube-system          coredns-6f6b679f8f-n8j6v                     0/1     ContainerCreating   0          12s
+kube-system          coredns-6f6b679f8f-v9sgq                     0/1     ContainerCreating   0          12s
+kube-system          etcd-demo-control-plane                      1/1     Running             0          21s
+kube-system          kindnet-8fr7z                                1/1     Running             0          12s
+kube-system          kube-apiserver-demo-control-plane            1/1     Running             0          20s
+kube-system          kube-controller-manager-demo-control-plane   1/1     Running             0          20s
+kube-system          kube-proxy-2fhl9                             1/1     Running             0          12s
+kube-system          kube-scheduler-demo-control-plane            1/1     Running             0          20s
+local-path-storage   local-path-provisioner-57c5987fd4-l5jg8      0/1     ContainerCreating   0          12s
++ ./kind delete cluster --name demo
+Deleting cluster "demo" ...
+Deleted nodes: ["demo-control-plane"]
