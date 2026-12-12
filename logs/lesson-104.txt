@@ -1,0 +1,67 @@
+=== lesson: 104 ===
+=== dir: labs/k8s ===
+=== commands ===
+kind create cluster --name demo --wait 150s; kubectl create configmap web-config --from-literal=APP_MODE=production --from-literal=APP_VERSION=1.0; kubectl create secret generic web-secret --from-literal=DB_PASSWORD=s3cr3t-demo; kubectl get configmap web-config -o yaml | head -14; kubectl get secret web-secret -o jsonpath='{.data.DB_PASSWORD}' | base64 -d; echo; kubectl apply -f 104-app.yaml; sleep 8; kubectl get pods; kubectl exec deploy/web -- env | grep -E 'APP_MODE|APP_VERSION|DB_PASSWORD' | sort; kubectl set env deployment/web APP_VERSION=2.0; sleep 8; kubectl rollout status deployment/web --timeout=90s
+=== output ===
++ kind create cluster --name demo --wait 150s
+Creating cluster "demo" ...
+ • Ensuring node image (kindest/node:v1.37.0) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.37.0) 🖼️
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Waiting ≤ 2m30s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 2m30s for control-plane = Ready ⏳
+ • Ready after 18s 💚
+Set kubectl context to "kind-demo"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-demo
+
+Have a nice day! 👋
++ kubectl create configmap web-config --from-literal=APP_MODE=production --from-literal=APP_VERSION=1.0
+configmap/web-config created
++ kubectl create secret generic web-secret --from-literal=DB_PASSWORD=s3cr3t-demo
+secret/web-secret created
++ kubectl get configmap web-config -o yaml
++ head -14
+apiVersion: v1
+data:
+  APP_MODE: production
+  APP_VERSION: "1.0"
+kind: ConfigMap
+metadata:
+  creationTimestamp: "2026-12-12T22:53:41Z"
+  name: web-config
+  namespace: default
+  resourceVersion: "521"
+  uid: 7215b5ce-25b2-4c61-af96-77bd756c08f0
++ kubectl get secret web-secret -o 'jsonpath={.data.DB_PASSWORD}'
++ base64 -d
+s3cr3t-demo+ echo
+
++ kubectl apply -f 104-app.yaml
+deployment.apps/web created
++ sleep 8
++ kubectl get pods
+NAME                   READY   STATUS    RESTARTS   AGE
+web-6575f4db97-lztkc   1/1     Running   0          8s
+web-6575f4db97-s4vpn   1/1     Running   0          8s
++ kubectl exec deploy/web -- env
++ grep -E 'APP_MODE|APP_VERSION|DB_PASSWORD'
++ sort
+APP_MODE=production
+APP_VERSION=1.0
+DB_PASSWORD=s3cr3t-demo
++ kubectl set env deployment/web APP_VERSION=2.0
+deployment.apps/web env updated
++ sleep 8
++ kubectl rollout status deployment/web --timeout=90s
+deployment "web" successfully rolled out
