@@ -21,3 +21,26 @@ Dec 12 22:15:54 runnervm5g69j systemd[1]: Failed to mount mnt.mount - /mnt.
 Dec 12 22:17:23 runnervm5g69j systemd[1]: Timed out waiting for device dev-disk-cloud-azure_resource\x2dpart1.device - /dev/disk/cloud/azure_resource-part1.
 + journalctl --disk-usage
 Archived and active journals take up 24M in the file system.
++ journalctl -u demo --no-pager
++ tail -5
+Dec 12 22:29:36 runnervm5g69j systemd[1]: Started demo.service - Demo web service for DevOps course.
+Dec 12 22:29:38 runnervm5g69j python3[2521]: 127.0.0.1 - - [12/Dec/2026 22:29:38] "GET / HTTP/1.1" 200 -
++ journalctl -u demo --since '10 min ago' --no-pager
++ wc -l
+2
++ sudo systemctl restart demo
++ sleep 2
++ journalctl -u demo -n 4 --no-pager
+Dec 12 22:29:38 runnervm5g69j systemd[1]: Stopping demo.service - Demo web service for DevOps course...
+Dec 12 22:29:38 runnervm5g69j systemd[1]: demo.service: Deactivated successfully.
+Dec 12 22:29:38 runnervm5g69j systemd[1]: Stopped demo.service - Demo web service for DevOps course.
+Dec 12 22:29:38 runnervm5g69j systemd[1]: Started demo.service - Demo web service for DevOps course.
++ journalctl -p err -b --no-pager
++ tail -5
+Dec 12 22:28:09 runnervm5g69j (udev-worker)[882]: sda1: /etc/udev/rules.d/99-readahead.rules:1 ATTR{queue/read_ahead_kb}="128": Could not chase sysfs attribute "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/f8b3781a-1e82-4818-a1c3-63d806ec15bb/host0/target0:0:0/0:0:0:0/block/sda/sda1/queue/read_ahead_kb", ignoring: No such file or directory
+Dec 12 22:28:09 runnervm5g69j (udev-worker)[922]: sda14: /etc/udev/rules.d/99-readahead.rules:1 ATTR{queue/read_ahead_kb}="128": Could not chase sysfs attribute "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/f8b3781a-1e82-4818-a1c3-63d806ec15bb/host0/target0:0:0/0:0:0:0/block/sda/sda14/queue/read_ahead_kb", ignoring: No such file or directory
+Dec 12 22:28:10 runnervm5g69j kernel: ephemeral0: Can't lookup blockdev
+Dec 12 22:28:11 runnervm5g69j kernel: ephemeral0: Can't lookup blockdev
+Dec 12 22:28:11 runnervm5g69j systemd[1]: Failed to mount mnt.mount - /mnt.
++ journalctl --disk-usage
+Archived and active journals take up 24M in the file system.

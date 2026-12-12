@@ -45,3 +45,50 @@ LISTEN 0      4096            [::]:22           [::]:*
   UNIT      LOAD   ACTIVE SUB    DESCRIPTION
 ● mnt.mount loaded failed failed /mnt
 
++ sudo cp broken.service /etc/systemd/system/broken.service
++ sudo systemctl daemon-reload
++ sudo systemctl start broken
++ sleep 3
++ systemctl is-active broken
+activating
++ true
++ systemctl status broken --no-pager
++ head -10
+● broken.service - Broken demo service
+     Loaded: loaded (/etc/systemd/system/broken.service; static)
+     Active: activating (auto-restart) (Result: exit-code) since Sat 2026-12-12 22:29:55 UTC; 961ms ago
+ Invocation: 9424f02a641c44cb9608300f8b47c566
+    Process: 3172 ExecStart=/usr/local/bin/does-not-exist.sh (code=exited, status=203/EXEC)
+   Main PID: 3172 (code=exited, status=203/EXEC)
+   Mem peak: 1.9M
+        CPU: 5ms
++ journalctl -u broken --no-pager
++ tail -5
+Dec 12 22:29:55 runnervm5g69j systemd[1]: Started broken.service - Broken demo service.
+Dec 12 22:29:55 runnervm5g69j (does-not-exist.sh)[3172]: broken.service: Unable to locate executable '/usr/local/bin/does-not-exist.sh': No such file or directory
+Dec 12 22:29:55 runnervm5g69j (does-not-exist.sh)[3172]: broken.service: Failed at step EXEC spawning /usr/local/bin/does-not-exist.sh: No such file or directory
+Dec 12 22:29:55 runnervm5g69j systemd[1]: broken.service: Main process exited, code=exited, status=203/EXEC
+Dec 12 22:29:55 runnervm5g69j systemd[1]: broken.service: Failed with result 'exit-code'.
++ systemctl --failed --no-pager
+  UNIT      LOAD   ACTIVE SUB    DESCRIPTION
+● mnt.mount loaded failed failed /mnt
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+1 loaded units listed.
++ ss -lntp
++ head -6
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      4096      127.0.0.54:53        0.0.0.0:*          
+LISTEN 0      5            0.0.0.0:8080      0.0.0.0:*          
+LISTEN 0      4096   127.0.0.53%lo:53        0.0.0.0:*          
+LISTEN 0      511          0.0.0.0:80        0.0.0.0:*          
+LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*          
++ sudo systemctl reset-failed broken
++ systemctl --failed --no-pager
++ head -3
+  UNIT      LOAD   ACTIVE SUB    DESCRIPTION
+● mnt.mount loaded failed failed /mnt
+

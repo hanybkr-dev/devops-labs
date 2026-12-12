@@ -28,3 +28,44 @@ proxy=000
        Docs: man:nginx(8)
 
 Dec 12 22:26:39 runnervm5g69j systemd[1]: nginx.service: Unit cannot be reloaded because it is inactive.
++ sudo apt-get install -y -q nginx
++ systemctl is-active nginx
+inactive
++ sudo systemctl enable --now nginx
+Synchronizing state of nginx.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable nginx
+Created symlink '/etc/systemd/system/multi-user.target.wants/nginx.service' → '/usr/lib/systemd/system/nginx.service'.
++ sleep 2
++ systemctl is-active nginx
+active
++ sudo rm -f /etc/nginx/sites-enabled/default
++ sudo mkdir -p /var/www/demo
++ echo '<h1>موقع على nginx</h1>'
++ sudo tee /var/www/demo/index.html
+<h1>موقع على nginx</h1>
++ sudo cp site.conf /etc/nginx/sites-available/demo.conf
++ sudo ln -sf /etc/nginx/sites-available/demo.conf /etc/nginx/sites-enabled/demo.conf
++ sudo nginx -t
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
++ sudo systemctl reload nginx
++ sleep 2
++ systemctl is-active nginx
+active
++ curl -s localhost/
++ head -3
+<h1>موقع على nginx</h1>
+++ seq 1 20
++ for i in $(seq 1 20)
++ curl -s -o /dev/null localhost/api/
++ break
++ curl -s -o /dev/null -w 'proxy=%{http_code}\n' localhost/api/
+proxy=200
++ sudo systemctl status nginx --no-pager
++ head -6
+● nginx.service - A high performance web server and a reverse proxy server
+     Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: enabled)
+     Active: active (running) since Sat 2026-12-12 22:29:48 UTC; 4s ago
+ Invocation: 0e9545ef787a485caba04c78228f56ff
+       Docs: man:nginx(8)
+    Process: 3037 ExecStartPre=/usr/sbin/nginx -t -q -g daemon on; master_process on; (code=exited, status=0/SUCCESS)
