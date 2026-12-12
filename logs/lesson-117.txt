@@ -1,0 +1,53 @@
+=== lesson: 117 ===
+=== dir: labs/tf/117 ===
+=== commands ===
+curl -sLo tf.zip https://releases.hashicorp.com/terraform/1.9.8/terraform_1.9.8_linux_amd64.zip && unzip -o -q tf.zip && sudo mv -f terraform /usr/local/bin/ && terraform version; terraform init; terraform plan -no-color | tail -20; terraform apply -auto-approve; terraform output; terraform output -raw password_raw; echo; cat secret.txt; ls -l app-key.pub; head -1 app-key.pub; terraform state show local_sensitive_file.secret | head -8; terraform destroy -auto-approve
+=== output ===
++ curl -sLo tf.zip https://releases.hashicorp.com/terraform/1.9.8/terraform_1.9.8_linux_amd64.zip
++ unzip -o -q tf.zip
++ sudo mv -f terraform /usr/local/bin/
++ terraform version
+Terraform v1.9.8
+on linux_amd64
+
+Your version of Terraform is out of date! The latest version
+is 1.17.3. You can update by downloading from https://www.terraform.io/downloads.html
++ terraform init
+[0m[1mInitializing the backend...[0m
+[0m[1mInitializing provider plugins...[0m
+- Finding hashicorp/local versions matching "~> 2.5"...
+- Finding hashicorp/tls versions matching "~> 4.0"...
+- Installing hashicorp/local v2.9.1...
+- Installed hashicorp/local v2.9.1 (signed by HashiCorp)
+- Installing hashicorp/tls v4.4.2...
+- Installed hashicorp/tls v4.4.2 (signed by HashiCorp)
+Terraform has created a lock file [1m.terraform.lock.hcl[0m to record the provider
+selections it made above. Include this file in your version control repository
+so that Terraform can guarantee to make the same selections by default when
+you run "terraform init" in the future.[0m
+
+[0m[1m[32mTerraform has been successfully initialized![0m[32m[0m
+[0m[32m
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.[0m
++ terraform plan -no-color
++ tail -20
+
+Error: Output refers to sensitive values
+
+  on main.tf line 29:
+  29: output "password_length" {
+
+To reduce the risk of accidentally exporting sensitive data that was intended
+to be only internal, Terraform requires that any root module output
+containing sensitive data be explicitly marked as sensitive, to confirm your
+intent.
+
+If you do intend to export this data, annotate the output value as sensitive
+by adding the following argument:
+    sensitive = true
