@@ -38,9 +38,9 @@ starting
      Loaded: loaded (/usr/lib/systemd/system/systemd-journald.service; static)
     Drop-In: /usr/lib/systemd/system/systemd-journald.service.d
              └─nice.conf
-     Active: active (running) since Sat 2026-12-12 22:28:02 UTC; 1min 33s ago
- Invocation: 765c8b77923a4f41baa6208debc68ec1
-TriggeredBy: ● systemd-journald-dev-log.socket
+     Active: active (running) since Sat 2026-12-12 22:33:30 UTC; 17s ago
+ Invocation: c6139884db734257816cbadf222210cf
+TriggeredBy: ● systemd-journald.socket
              ○ systemd-journald-audit.socket
 + systemctl is-enabled systemd-journald
 static
@@ -60,12 +60,12 @@ active
 + head -8
 ● demo.service - Demo web service for DevOps course
      Loaded: loaded (/etc/systemd/system/demo.service; disabled; preset: enabled)
-     Active: active (running) since Sat 2026-12-12 22:29:36 UTC; 2s ago
- Invocation: 321f93dfc96540e0ac1b9048dfe93120
-   Main PID: 2521 (python3)
-      Tasks: 1 (limit: 17432)
-     Memory: 11.9M (peak: 11.9M)
-        CPU: 67ms
+     Active: active (running) since Sat 2026-12-12 22:33:47 UTC; 2s ago
+ Invocation: 9a4e95174a0640438e9d1c136f6024ef
+   Main PID: 2496 (python3)
+      Tasks: 1 (limit: 17436)
+     Memory: 11.8M (peak: 11.9M)
+        CPU: 61ms
 + curl -s localhost:8080
 hello from systemd service
 + systemctl cat demo
@@ -86,25 +86,25 @@ RestartSec=3
 [Install]
 + journalctl -u demo --no-pager
 + tail -5
-Dec 12 22:29:36 runnervm5g69j systemd[1]: Started demo.service - Demo web service for DevOps course.
-Dec 12 22:29:38 runnervm5g69j python3[2521]: 127.0.0.1 - - [12/Dec/2026 22:29:38] "GET / HTTP/1.1" 200 -
+Dec 12 22:33:47 runnervm5g69j systemd[1]: Started demo.service - Demo web service for DevOps course.
+Dec 12 22:33:49 runnervm5g69j python3[2496]: 127.0.0.1 - - [12/Dec/2026 22:33:49] "GET / HTTP/1.1" 200 -
 + journalctl -u demo --since '10 min ago' --no-pager
 + wc -l
 2
 + sudo systemctl restart demo
 + sleep 2
 + journalctl -u demo -n 4 --no-pager
-Dec 12 22:29:38 runnervm5g69j systemd[1]: Stopping demo.service - Demo web service for DevOps course...
-Dec 12 22:29:38 runnervm5g69j systemd[1]: demo.service: Deactivated successfully.
-Dec 12 22:29:38 runnervm5g69j systemd[1]: Stopped demo.service - Demo web service for DevOps course.
-Dec 12 22:29:38 runnervm5g69j systemd[1]: Started demo.service - Demo web service for DevOps course.
+Dec 12 22:33:49 runnervm5g69j systemd[1]: Stopping demo.service - Demo web service for DevOps course...
+Dec 12 22:33:49 runnervm5g69j systemd[1]: demo.service: Deactivated successfully.
+Dec 12 22:33:49 runnervm5g69j systemd[1]: Stopped demo.service - Demo web service for DevOps course.
+Dec 12 22:33:50 runnervm5g69j systemd[1]: Started demo.service - Demo web service for DevOps course.
 + journalctl -p err -b --no-pager
 + tail -5
-Dec 12 22:28:09 runnervm5g69j (udev-worker)[882]: sda1: /etc/udev/rules.d/99-readahead.rules:1 ATTR{queue/read_ahead_kb}="128": Could not chase sysfs attribute "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/f8b3781a-1e82-4818-a1c3-63d806ec15bb/host0/target0:0:0/0:0:0:0/block/sda/sda1/queue/read_ahead_kb", ignoring: No such file or directory
-Dec 12 22:28:09 runnervm5g69j (udev-worker)[922]: sda14: /etc/udev/rules.d/99-readahead.rules:1 ATTR{queue/read_ahead_kb}="128": Could not chase sysfs attribute "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/f8b3781a-1e82-4818-a1c3-63d806ec15bb/host0/target0:0:0/0:0:0:0/block/sda/sda14/queue/read_ahead_kb", ignoring: No such file or directory
-Dec 12 22:28:10 runnervm5g69j kernel: ephemeral0: Can't lookup blockdev
-Dec 12 22:28:11 runnervm5g69j kernel: ephemeral0: Can't lookup blockdev
-Dec 12 22:28:11 runnervm5g69j systemd[1]: Failed to mount mnt.mount - /mnt.
+Dec 12 22:33:35 runnervm5g69j (udev-worker)[859]: sda1: /etc/udev/rules.d/99-readahead.rules:1 ATTR{queue/read_ahead_kb}="128": Could not chase sysfs attribute "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/f8b3781a-1e82-4818-a1c3-63d806ec15bb/host0/target0:0:0/0:0:0:0/block/sda/sda1/queue/read_ahead_kb", ignoring: No such file or directory
+Dec 12 22:33:35 runnervm5g69j (udev-worker)[898]: sda14: /etc/udev/rules.d/99-readahead.rules:1 ATTR{queue/read_ahead_kb}="128": Could not chase sysfs attribute "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/f8b3781a-1e82-4818-a1c3-63d806ec15bb/host0/target0:0:0/0:0:0:0/block/sda/sda14/queue/read_ahead_kb", ignoring: No such file or directory
+Dec 12 22:33:36 runnervm5g69j kernel: ephemeral0: Can't lookup blockdev
+Dec 12 22:33:37 runnervm5g69j kernel: ephemeral0: Can't lookup blockdev
+Dec 12 22:33:37 runnervm5g69j systemd[1]: Failed to mount mnt.mount - /mnt.
 + journalctl --disk-usage
 Archived and active journals take up 24M in the file system.
 + sudo systemctl enable demo
@@ -113,7 +113,7 @@ Created symlink '/etc/systemd/system/multi-user.target.wants/demo.service' → '
 + systemctl is-enabled demo
 enabled
 + ls -l /etc/systemd/system/multi-user.target.wants/demo.service
-lrwxrwxrwx 1 root root 32 Dec 12 22:29 /etc/systemd/system/multi-user.target.wants/demo.service -> /etc/systemd/system/demo.service
+lrwxrwxrwx 1 root root 32 Dec 12 22:33 /etc/systemd/system/multi-user.target.wants/demo.service -> /etc/systemd/system/demo.service
 + sudo cp demo-task.sh /usr/local/bin/demo-task.sh
 + sudo chmod +x /usr/local/bin/demo-task.sh
 + sudo cp demo-task.service demo-task.timer /etc/systemd/system/
@@ -122,30 +122,30 @@ lrwxrwxrwx 1 root root 32 Dec 12 22:29 /etc/systemd/system/multi-user.target.wan
 + sleep 2
 + systemctl list-timers --all --no-pager
 + head -6
-NEXT                            LEFT LAST                              PASSED UNIT                           ACTIVATES
-Sat 2026-12-12 22:30:00 UTC      16s -                                      - sysstat-collect.timer          sysstat-collect.service
-Sat 2026-12-12 22:31:25 UTC 1min 42s Sun 2026-11-29 21:08:42 UTC            - logrotate.timer                logrotate.service
-Sat 2026-12-12 22:31:41 UTC 1min 57s Sat 2026-12-12 22:29:41 UTC       2s ago demo-task.timer                demo-task.service
-Sat 2026-12-12 22:33:01 UTC 3min 17s -                                      - update-notifier-download.timer update-notifier-download.service
-Sat 2026-12-12 22:36:38 UTC     6min Sun 2026-11-29 21:08:42 UTC            - fstrim.timer                   fstrim.service
+NEXT                             LEFT LAST                         PASSED UNIT                           ACTIVATES
+Sat 2026-12-12 22:34:27 UTC       32s -                                 - demo-task.timer                demo-task.service
+Sat 2026-12-12 22:38:28 UTC  4min 33s -                                 - update-notifier-download.timer update-notifier-download.service
+Sat 2026-12-12 22:39:00 UTC      5min Sat 2026-12-12 22:33:36 UTC 18s ago phpsessionclean.timer          phpsessionclean.service
+Sat 2026-12-12 22:40:00 UTC      6min -                                 - sysstat-collect.timer          sysstat-collect.service
+Sat 2026-12-12 22:48:27 UTC     14min -                                 - systemd-tmpfiles-clean.timer   systemd-tmpfiles-clean.service
 + sudo systemctl start demo-task.service
 + sleep 1
 + systemctl status demo-task --no-pager
 + head -8
 ○ demo-task.service - Demo periodic task
      Loaded: loaded (/etc/systemd/system/demo-task.service; static)
-     Active: inactive (dead) since Sat 2026-12-12 22:29:43 UTC; 1s ago
- Invocation: 99e2e9963d4f4675b2c998d1609c20b6
+     Active: inactive (dead) since Sat 2026-12-12 22:33:54 UTC; 1s ago
+ Invocation: d9cd2146ebb94aae99355b8dcd940bfa
 TriggeredBy: ● demo-task.timer
-    Process: 2714 ExecStart=/usr/local/bin/demo-task.sh (code=exited, status=0/SUCCESS)
-   Main PID: 2714 (code=exited, status=0/SUCCESS)
+    Process: 2726 ExecStart=/usr/local/bin/demo-task.sh (code=exited, status=0/SUCCESS)
+   Main PID: 2726 (code=exited, status=0/SUCCESS)
    Mem peak: 2.3M
 + journalctl -u demo-task --no-pager
 + tail -4
-Dec 12 22:29:43 runnervm5g69j systemd[1]: Starting demo-task.service - Demo periodic task...
-Dec 12 22:29:43 runnervm5g69j demo-task.sh[2714]: 2026-12-12T22:29:43+00:00 demo task ran
-Dec 12 22:29:43 runnervm5g69j systemd[1]: demo-task.service: Deactivated successfully.
-Dec 12 22:29:43 runnervm5g69j systemd[1]: Finished demo-task.service - Demo periodic task.
+Dec 12 22:33:54 runnervm5g69j systemd[1]: Starting demo-task.service - Demo periodic task...
+Dec 12 22:33:54 runnervm5g69j demo-task.sh[2726]: 2026-12-12T22:33:54+00:00 demo task ran
+Dec 12 22:33:54 runnervm5g69j systemd[1]: demo-task.service: Deactivated successfully.
+Dec 12 22:33:54 runnervm5g69j systemd[1]: Finished demo-task.service - Demo periodic task.
 + sudo cp demo-hardened.service /etc/systemd/system/demo.service
 + sudo systemctl daemon-reload
 + sudo systemctl restart demo
@@ -155,15 +155,15 @@ active
 + ps -o user,pid,cmd -C python3
 + head -3
 USER         PID CMD
-www-data    2803 /usr/bin/python3 -m http.server 8080
+www-data    2817 /usr/bin/python3 -m http.server 8080
 + systemd-analyze verify /etc/systemd/system/demo.service
 /usr/lib/systemd/system/xfs_scrub_all.service:26: Support for option CPUAccounting= has been removed and it is ignored
 /usr/lib/systemd/system/system-xfs_scrub.slice:15: Support for option CPUAccounting= has been removed and it is ignored
 /usr/lib/systemd/system/walinuxagent.service:21: Support for option CPUAccounting= has been removed and it is ignored
 + echo 'verify: OK'
 verify: OK
-+ tail -6
 + systemd-analyze security demo --no-pager
++ tail -6
 ✓ RestrictAddressFamilies=~AF_UNIX                            Service cannot allocate local sockets                              
 ✓ RestrictAddressFamilies=~…                                  Service cannot allocate exotic sockets                             
 ✓ CapabilityBoundingSet=~CAP_MAC_*                            Service cannot adjust SMACK MAC                                    
@@ -209,10 +209,10 @@ proxy=200
 + head -6
 ● nginx.service - A high performance web server and a reverse proxy server
      Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: enabled)
-     Active: active (running) since Sat 2026-12-12 22:29:48 UTC; 4s ago
- Invocation: 0e9545ef787a485caba04c78228f56ff
+     Active: active (running) since Sat 2026-12-12 22:34:01 UTC; 4s ago
+ Invocation: 08e72be1905b42a393a0eeece6086dc9
        Docs: man:nginx(8)
-    Process: 3037 ExecStartPre=/usr/sbin/nginx -t -q -g daemon on; master_process on; (code=exited, status=0/SUCCESS)
+    Process: 3057 ExecStartPre=/usr/sbin/nginx -t -q -g daemon on; master_process on; (code=exited, status=0/SUCCESS)
 + sudo cp broken.service /etc/systemd/system/broken.service
 + sudo systemctl daemon-reload
 + sudo systemctl start broken
@@ -224,19 +224,19 @@ activating
 + head -10
 ● broken.service - Broken demo service
      Loaded: loaded (/etc/systemd/system/broken.service; static)
-     Active: activating (auto-restart) (Result: exit-code) since Sat 2026-12-12 22:29:55 UTC; 961ms ago
- Invocation: 9424f02a641c44cb9608300f8b47c566
-    Process: 3172 ExecStart=/usr/local/bin/does-not-exist.sh (code=exited, status=203/EXEC)
-   Main PID: 3172 (code=exited, status=203/EXEC)
-   Mem peak: 1.9M
+     Active: activating (auto-restart) (Result: exit-code) since Sat 2026-12-12 22:34:08 UTC; 845ms ago
+ Invocation: b5f99e89b5c14f5bbab3c1cb00c5541d
+    Process: 3198 ExecStart=/usr/local/bin/does-not-exist.sh (code=exited, status=203/EXEC)
+   Main PID: 3198 (code=exited, status=203/EXEC)
+   Mem peak: 1.8M
         CPU: 5ms
 + journalctl -u broken --no-pager
 + tail -5
-Dec 12 22:29:55 runnervm5g69j systemd[1]: Started broken.service - Broken demo service.
-Dec 12 22:29:55 runnervm5g69j (does-not-exist.sh)[3172]: broken.service: Unable to locate executable '/usr/local/bin/does-not-exist.sh': No such file or directory
-Dec 12 22:29:55 runnervm5g69j (does-not-exist.sh)[3172]: broken.service: Failed at step EXEC spawning /usr/local/bin/does-not-exist.sh: No such file or directory
-Dec 12 22:29:55 runnervm5g69j systemd[1]: broken.service: Main process exited, code=exited, status=203/EXEC
-Dec 12 22:29:55 runnervm5g69j systemd[1]: broken.service: Failed with result 'exit-code'.
+Dec 12 22:34:08 runnervm5g69j systemd[1]: Started broken.service - Broken demo service.
+Dec 12 22:34:08 runnervm5g69j (does-not-exist.sh)[3198]: broken.service: Unable to locate executable '/usr/local/bin/does-not-exist.sh': No such file or directory
+Dec 12 22:34:08 runnervm5g69j (does-not-exist.sh)[3198]: broken.service: Failed at step EXEC spawning /usr/local/bin/does-not-exist.sh: No such file or directory
+Dec 12 22:34:08 runnervm5g69j systemd[1]: broken.service: Main process exited, code=exited, status=203/EXEC
+Dec 12 22:34:08 runnervm5g69j systemd[1]: broken.service: Failed with result 'exit-code'.
 + systemctl --failed --no-pager
   UNIT      LOAD   ACTIVE SUB    DESCRIPTION
 ● mnt.mount loaded failed failed /mnt
@@ -249,11 +249,11 @@ Legend: LOAD   → Reflects whether the unit definition was properly loaded.
 + ss -lntp
 + head -6
 State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      4096   127.0.0.53%lo:53        0.0.0.0:*          
+LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*          
+LISTEN 0      511          0.0.0.0:80        0.0.0.0:*          
 LISTEN 0      4096      127.0.0.54:53        0.0.0.0:*          
 LISTEN 0      5            0.0.0.0:8080      0.0.0.0:*          
-LISTEN 0      4096   127.0.0.53%lo:53        0.0.0.0:*          
-LISTEN 0      511          0.0.0.0:80        0.0.0.0:*          
-LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*          
 + sudo systemctl reset-failed broken
 + systemctl --failed --no-pager
 + head -3
@@ -272,14 +272,14 @@ app=200
 nginx=200
 + systemctl list-timers demo-task.timer --no-pager
 + head -3
-NEXT                            LEFT LAST                         PASSED UNIT            ACTIVATES
-Sat 2026-12-12 22:31:43 UTC 1min 46s Sat 2026-12-12 22:29:41 UTC 15s ago demo-task.timer demo-task.service
+NEXT                        LEFT LAST PASSED UNIT            ACTIVATES
+Sat 2026-12-12 22:34:27 UTC  18s -         - demo-task.timer demo-task.service
 
 + journalctl -u demo --since '15 min ago' --no-pager
 + tail -3
-Dec 12 22:29:53 runnervm5g69j python3[2803]: 127.0.0.1 - - [12/Dec/2026 22:29:53] "GET / HTTP/1.0" 200 -
-Dec 12 22:29:53 runnervm5g69j python3[2803]: 127.0.0.1 - - [12/Dec/2026 22:29:53] "GET / HTTP/1.0" 200 -
-Dec 12 22:29:56 runnervm5g69j python3[2803]: 127.0.0.1 - - [12/Dec/2026 22:29:56] "GET / HTTP/1.1" 200 -
+Dec 12 22:34:05 runnervm5g69j python3[2817]: 127.0.0.1 - - [12/Dec/2026 22:34:05] "GET / HTTP/1.0" 200 -
+Dec 12 22:34:05 runnervm5g69j python3[2817]: 127.0.0.1 - - [12/Dec/2026 22:34:05] "GET / HTTP/1.0" 200 -
+Dec 12 22:34:08 runnervm5g69j python3[2817]: 127.0.0.1 - - [12/Dec/2026 22:34:08] "GET / HTTP/1.1" 200 -
 + systemd-analyze security demo --no-pager
 + tail -3
 ✗ UMask=                                                      Files created by service are world-readable by default                  0.1
@@ -292,30 +292,30 @@ active
 + curl -s -o /dev/null -w 'after_restart=%{http_code}\n' localhost:8080
 after_restart=200
 === log files ===
-total 164
--rw-r--r-- 1 runner runner   867 Dec 12 22:29 lesson-00.txt
--rw-r--r-- 1 runner runner  3519 Dec 12 22:29 lesson-51.txt
--rw-r--r-- 1 runner runner  2082 Dec 12 22:29 lesson-52.txt
--rw-r--r-- 1 runner runner  3506 Dec 12 22:29 lesson-53.txt
--rw-r--r-- 1 runner runner  4746 Dec 12 22:29 lesson-54.txt
--rw-r--r-- 1 runner runner  2866 Dec 12 22:29 lesson-55.txt
--rw-r--r-- 1 runner runner  2875 Dec 12 22:29 lesson-56.txt
--rw-r--r-- 1 runner runner  4554 Dec 12 22:29 lesson-57.txt
--rw-r--r-- 1 runner runner  2607 Dec 12 22:29 lesson-58.txt
--rw-r--r-- 1 runner runner  3043 Dec 12 22:29 lesson-91.txt
--rw-r--r-- 1 runner runner  6944 Dec 12 22:29 lesson-92.txt
--rw-r--r-- 1 runner runner  1222 Dec 12 22:29 lesson-93.txt
--rw-r--r-- 1 runner runner  1644 Dec 12 22:29 lesson-94.txt
--rw-r--r-- 1 runner runner 10069 Dec 12 22:29 lesson-95.txt
--rw-r--r-- 1 runner runner  7257 Dec 12 22:29 lesson-96-fail.txt
--rw-r--r-- 1 runner runner  7284 Dec 12 22:29 lesson-96-fixed.txt
--rw-r--r-- 1 runner runner  8599 Dec 12 22:29 lesson-96.txt
--rw-r--r-- 1 runner runner  2601 Dec 12 22:29 lesson-97.txt
--rw-r--r-- 1 runner runner 10286 Dec 12 22:29 lesson-98.txt
--rw-r--r-- 1 runner runner   603 Dec 12 22:29 lesson-probe-1.txt
--rw-r--r-- 1 runner runner  1771 Dec 12 22:29 lesson-probe-2.txt
--rw-r--r-- 1 runner runner  1833 Dec 12 22:29 lesson-probe-2b.txt
--rw-r--r-- 1 runner runner  1046 Dec 12 22:29 lesson-probe-2c.txt
--rw-r--r-- 1 runner runner  4015 Dec 12 22:29 lesson-probe-3.txt
--rw-r--r-- 1 runner runner  5585 Dec 12 22:29 lesson-probe-4.txt
--rw-r--r-- 1 runner runner 14063 Dec 12 22:29 lesson-server-level.txt
+total 156
+-rw-r--r-- 1 runner runner   867 Dec 12 22:33 lesson-00.txt
+-rw-r--r-- 1 runner runner  1751 Dec 12 22:33 lesson-51.txt
+-rw-r--r-- 1 runner runner  1041 Dec 12 22:33 lesson-52.txt
+-rw-r--r-- 1 runner runner  1845 Dec 12 22:33 lesson-53.txt
+-rw-r--r-- 1 runner runner  2374 Dec 12 22:33 lesson-54.txt
+-rw-r--r-- 1 runner runner  1433 Dec 12 22:33 lesson-55.txt
+-rw-r--r-- 1 runner runner  1684 Dec 12 22:34 lesson-56.txt
+-rw-r--r-- 1 runner runner  2277 Dec 12 22:34 lesson-57.txt
+-rw-r--r-- 1 runner runner  1252 Dec 12 22:34 lesson-58.txt
+-rw-r--r-- 1 runner runner  3043 Dec 12 22:33 lesson-91.txt
+-rw-r--r-- 1 runner runner  6944 Dec 12 22:33 lesson-92.txt
+-rw-r--r-- 1 runner runner  1222 Dec 12 22:33 lesson-93.txt
+-rw-r--r-- 1 runner runner  1644 Dec 12 22:33 lesson-94.txt
+-rw-r--r-- 1 runner runner 10069 Dec 12 22:33 lesson-95.txt
+-rw-r--r-- 1 runner runner  7257 Dec 12 22:33 lesson-96-fail.txt
+-rw-r--r-- 1 runner runner  7284 Dec 12 22:33 lesson-96-fixed.txt
+-rw-r--r-- 1 runner runner  8599 Dec 12 22:33 lesson-96.txt
+-rw-r--r-- 1 runner runner  2601 Dec 12 22:33 lesson-97.txt
+-rw-r--r-- 1 runner runner 10286 Dec 12 22:33 lesson-98.txt
+-rw-r--r-- 1 runner runner   603 Dec 12 22:33 lesson-probe-1.txt
+-rw-r--r-- 1 runner runner  1771 Dec 12 22:33 lesson-probe-2.txt
+-rw-r--r-- 1 runner runner  1833 Dec 12 22:33 lesson-probe-2b.txt
+-rw-r--r-- 1 runner runner  1046 Dec 12 22:33 lesson-probe-2c.txt
+-rw-r--r-- 1 runner runner  4015 Dec 12 22:33 lesson-probe-3.txt
+-rw-r--r-- 1 runner runner  5585 Dec 12 22:33 lesson-probe-4.txt
+-rw-r--r-- 1 runner runner 13992 Dec 12 22:34 lesson-server-level.txt

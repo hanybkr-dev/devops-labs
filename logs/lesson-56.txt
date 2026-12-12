@@ -1,36 +1,6 @@
 + sudo apt-get install -y -q nginx
 + systemctl is-active nginx
 inactive
-+ sudo mkdir -p /var/www/demo
-+ echo '<h1>موقع على nginx</h1>'
-+ sudo tee /var/www/demo/index.html
-<h1>موقع على nginx</h1>
-+ sudo cp site.conf /etc/nginx/sites-available/demo.conf
-+ sudo ln -sf /etc/nginx/sites-available/demo.conf /etc/nginx/sites-enabled/demo.conf
-+ sudo nginx -t
-2026/12/12 22:26:39 [warn] 2714#2714: conflicting server name "_" on 0.0.0.0:80, ignored
-nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
-nginx: configuration file /etc/nginx/nginx.conf test is successful
-+ sudo systemctl reload nginx
-nginx.service is not active, cannot reload.
-+ sleep 2
-+ systemctl is-active nginx
-inactive
-+ curl -s localhost/
-+ head -3
-+ curl -s -o /dev/null -w 'proxy=%{http_code}\n' localhost/api/
-proxy=000
-+ sudo systemctl status nginx --no-pager
-+ head -6
-○ nginx.service - A high performance web server and a reverse proxy server
-     Loaded: loaded (/usr/lib/systemd/system/nginx.service; disabled; preset: enabled)
-     Active: inactive (dead)
-       Docs: man:nginx(8)
-
-Dec 12 22:26:39 runnervm5g69j systemd[1]: nginx.service: Unit cannot be reloaded because it is inactive.
-+ sudo apt-get install -y -q nginx
-+ systemctl is-active nginx
-inactive
 + sudo systemctl enable --now nginx
 Synchronizing state of nginx.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
 Executing: /usr/lib/systemd/systemd-sysv-install enable nginx
@@ -65,7 +35,7 @@ proxy=200
 + head -6
 ● nginx.service - A high performance web server and a reverse proxy server
      Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: enabled)
-     Active: active (running) since Sat 2026-12-12 22:29:48 UTC; 4s ago
- Invocation: 0e9545ef787a485caba04c78228f56ff
+     Active: active (running) since Sat 2026-12-12 22:34:01 UTC; 4s ago
+ Invocation: 08e72be1905b42a393a0eeece6086dc9
        Docs: man:nginx(8)
-    Process: 3037 ExecStartPre=/usr/sbin/nginx -t -q -g daemon on; master_process on; (code=exited, status=0/SUCCESS)
+    Process: 3057 ExecStartPre=/usr/sbin/nginx -t -q -g daemon on; master_process on; (code=exited, status=0/SUCCESS)

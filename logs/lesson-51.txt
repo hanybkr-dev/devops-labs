@@ -5,39 +5,6 @@ systemd 259 (259.9-0ubuntu0.1)
 + ps -p 1 -o comm=
 systemd
 + systemctl is-system-running
-degraded
-+ true
-+ systemctl list-units --type=service --state=running --no-pager
-+ head -8
-  UNIT                         LOAD   ACTIVE SUB     DESCRIPTION
-  chrony.service               loaded active running chrony, an NTP client/server
-  containerd.service           loaded active running containerd container runtime
-  cron.service                 loaded active running Regular background program processing daemon
-  dbus.service                 loaded active running D-Bus System Message Bus
-  docker.service               loaded active running Docker Application Container Engine
-  getty@tty1.service           loaded active running Getty on tty1
-  hosted-compute-agent.service loaded active running Job that runs the Hosted Compute Agent
-+ systemctl status systemd-journald --no-pager
-+ head -8
-● systemd-journald.service - Journal Service
-     Loaded: loaded (/usr/lib/systemd/system/systemd-journald.service; static)
-    Drop-In: /usr/lib/systemd/system/systemd-journald.service.d
-             └─nice.conf
-     Active: active (running) since Sat 2026-12-12 22:15:46 UTC; 10min ago
- Invocation: e555636d7fcd4732a6b054dc3726989c
-TriggeredBy: ● systemd-journald.socket
-             ● systemd-journald-dev-log.socket
-+ systemctl is-enabled systemd-journald
-static
-+ systemctl is-active systemd-journald
-active
-+ systemctl --version
-+ head -2
-systemd 259 (259.9-0ubuntu0.1)
-+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE
-+ ps -p 1 -o comm=
-systemd
-+ systemctl is-system-running
 starting
 + true
 + systemctl list-units --type=service --state=running --no-pager
@@ -56,9 +23,9 @@ starting
      Loaded: loaded (/usr/lib/systemd/system/systemd-journald.service; static)
     Drop-In: /usr/lib/systemd/system/systemd-journald.service.d
              └─nice.conf
-     Active: active (running) since Sat 2026-12-12 22:28:02 UTC; 1min 33s ago
- Invocation: 765c8b77923a4f41baa6208debc68ec1
-TriggeredBy: ● systemd-journald-dev-log.socket
+     Active: active (running) since Sat 2026-12-12 22:33:30 UTC; 17s ago
+ Invocation: c6139884db734257816cbadf222210cf
+TriggeredBy: ● systemd-journald.socket
              ○ systemd-journald-audit.socket
 + systemctl is-enabled systemd-journald
 static

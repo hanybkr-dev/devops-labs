@@ -1,36 +1,5 @@
 + systemctl is-active demo nginx
 active
-inactive
-+ systemctl is-enabled demo demo-task.timer
-enabled
-disabled
-+ curl -s -o /dev/null -w 'app=%{http_code}\n' localhost:8080
-app=200
-+ curl -s -o /dev/null -w 'nginx=%{http_code}\n' localhost/
-nginx=000
-+ systemctl list-timers demo-task.timer --no-pager
-+ head -3
-NEXT                            LEFT LAST                         PASSED UNIT            ACTIVATES
-Sat 2026-12-12 22:28:31 UTC 1min 46s Sat 2026-12-12 22:26:29 UTC 15s ago demo-task.timer demo-task.service
-
-+ journalctl -u demo --since '15 min ago' --no-pager
-+ tail -3
-Dec 12 22:26:32 runnervm5g69j systemd[1]: Started demo.service - Demo web service (hardened).
-Dec 12 22:26:35 runnervm5g69j python3[2675]: 127.0.0.1 - - [12/Dec/2026 22:26:35] "GET / HTTP/1.1" 200 -
-Dec 12 22:26:44 runnervm5g69j python3[2675]: 127.0.0.1 - - [12/Dec/2026 22:26:44] "GET / HTTP/1.1" 200 -
-+ systemd-analyze security demo --no-pager
-+ tail -3
-✗ UMask=                                                      Files created by service are world-readable by default                  0.1
-
-→ Overall exposure level for demo.service: 4.9 OK :-)
-+ sudo systemctl restart demo
-+ sleep 3
-+ systemctl is-active demo
-active
-+ curl -s -o /dev/null -w 'after_restart=%{http_code}\n' localhost:8080
-after_restart=200
-+ systemctl is-active demo nginx
-active
 active
 + systemctl is-enabled demo demo-task.timer
 enabled
@@ -41,14 +10,14 @@ app=200
 nginx=200
 + systemctl list-timers demo-task.timer --no-pager
 + head -3
-NEXT                            LEFT LAST                         PASSED UNIT            ACTIVATES
-Sat 2026-12-12 22:31:43 UTC 1min 46s Sat 2026-12-12 22:29:41 UTC 15s ago demo-task.timer demo-task.service
+NEXT                        LEFT LAST PASSED UNIT            ACTIVATES
+Sat 2026-12-12 22:34:27 UTC  18s -         - demo-task.timer demo-task.service
 
 + journalctl -u demo --since '15 min ago' --no-pager
 + tail -3
-Dec 12 22:29:53 runnervm5g69j python3[2803]: 127.0.0.1 - - [12/Dec/2026 22:29:53] "GET / HTTP/1.0" 200 -
-Dec 12 22:29:53 runnervm5g69j python3[2803]: 127.0.0.1 - - [12/Dec/2026 22:29:53] "GET / HTTP/1.0" 200 -
-Dec 12 22:29:56 runnervm5g69j python3[2803]: 127.0.0.1 - - [12/Dec/2026 22:29:56] "GET / HTTP/1.1" 200 -
+Dec 12 22:34:05 runnervm5g69j python3[2817]: 127.0.0.1 - - [12/Dec/2026 22:34:05] "GET / HTTP/1.0" 200 -
+Dec 12 22:34:05 runnervm5g69j python3[2817]: 127.0.0.1 - - [12/Dec/2026 22:34:05] "GET / HTTP/1.0" 200 -
+Dec 12 22:34:08 runnervm5g69j python3[2817]: 127.0.0.1 - - [12/Dec/2026 22:34:08] "GET / HTTP/1.1" 200 -
 + systemd-analyze security demo --no-pager
 + tail -3
 ✗ UMask=                                                      Files created by service are world-readable by default                  0.1
