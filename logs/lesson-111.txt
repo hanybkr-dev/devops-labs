@@ -1,0 +1,145 @@
+=== lesson: 111 ===
+=== dir: labs/tf/111 ===
+=== commands ===
+curl -sLo tf.zip https://releases.hashicorp.com/terraform/1.9.8/terraform_1.9.8_linux_amd64.zip && unzip -o -q tf.zip && sudo mv -f terraform /usr/local/bin/ && terraform version; terraform init; terraform plan; terraform apply -auto-approve; cat out.txt; terraform state list; terraform show | head -12; terraform destroy -auto-approve
+=== output ===
++ curl -sLo tf.zip https://releases.hashicorp.com/terraform/1.9.8/terraform_1.9.8_linux_amd64.zip
++ unzip -o -q tf.zip
++ sudo mv -f terraform /usr/local/bin/
++ terraform version
+Terraform v1.9.8
+on linux_amd64
+
+Your version of Terraform is out of date! The latest version
+is 1.17.3. You can update by downloading from https://www.terraform.io/downloads.html
++ terraform init
+[0m[1mInitializing the backend...[0m
+[0m[1mInitializing provider plugins...[0m
+- Finding hashicorp/local versions matching "~> 2.5"...
+- Installing hashicorp/local v2.9.1...
+- Installed hashicorp/local v2.9.1 (signed by HashiCorp)
+Terraform has created a lock file [1m.terraform.lock.hcl[0m to record the provider
+selections it made above. Include this file in your version control repository
+so that Terraform can guarantee to make the same selections by default when
+you run "terraform init" in the future.[0m
+
+[0m[1m[32mTerraform has been successfully initialized![0m[32m[0m
+[0m[32m
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.[0m
++ terraform plan
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [32m+[0m create[0m
+
+Terraform will perform the following actions:
+
+[1m  # local_file.out[0m will be created
+[0m  [32m+[0m[0m resource "local_file" "out" {
+      [32m+[0m[0m content              = <<-EOT
+            terraform works
+        EOT
+      [32m+[0m[0m content_base64sha256 = (known after apply)
+      [32m+[0m[0m content_base64sha512 = (known after apply)
+      [32m+[0m[0m content_md5          = (known after apply)
+      [32m+[0m[0m content_sha1         = (known after apply)
+      [32m+[0m[0m content_sha256       = (known after apply)
+      [32m+[0m[0m content_sha512       = (known after apply)
+      [32m+[0m[0m directory_permission = "0777"
+      [32m+[0m[0m file_permission      = "0777"
+      [32m+[0m[0m filename             = "./out.txt"
+      [32m+[0m[0m id                   = (known after apply)
+    }
+
+[1mPlan:[0m 1 to add, 0 to change, 0 to destroy.
+[0m[90m
+─────────────────────────────────────────────────────────────────────────────[0m
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
++ terraform apply -auto-approve
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [32m+[0m create[0m
+
+Terraform will perform the following actions:
+
+[1m  # local_file.out[0m will be created
+[0m  [32m+[0m[0m resource "local_file" "out" {
+      [32m+[0m[0m content              = <<-EOT
+            terraform works
+        EOT
+      [32m+[0m[0m content_base64sha256 = (known after apply)
+      [32m+[0m[0m content_base64sha512 = (known after apply)
+      [32m+[0m[0m content_md5          = (known after apply)
+      [32m+[0m[0m content_sha1         = (known after apply)
+      [32m+[0m[0m content_sha256       = (known after apply)
+      [32m+[0m[0m content_sha512       = (known after apply)
+      [32m+[0m[0m directory_permission = "0777"
+      [32m+[0m[0m file_permission      = "0777"
+      [32m+[0m[0m filename             = "./out.txt"
+      [32m+[0m[0m id                   = (known after apply)
+    }
+
+[1mPlan:[0m 1 to add, 0 to change, 0 to destroy.
+[0m[0m[1mlocal_file.out: Creating...[0m[0m
+[0m[1mlocal_file.out: Creation complete after 0s [id=9e1d634db36269b1486b1856a26dbae39fd77fb9][0m
+[0m[1m[32m
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+[0m+ cat out.txt
+terraform works
++ terraform state list
+local_file.out
++ terraform show
++ head -12
+# local_file.out:
+resource "local_file" "out" {
+    content              = <<-EOT
+        terraform works
+    EOT
+    content_base64sha256 = "g2QEbx6Jo5FnY/3TJYNIRqAC3eITadmPnPBqS4BVHgU="
+    content_base64sha512 = "pHEbnKiPNaDWMCJBUwHt9c+8HdlEuDL9T+lTvApYJoVdlxJx1DnXKa9q9zaEu8qQ24upbtS4nfww4Zmuxt3KsA=="
+    content_md5          = "9f37abd11498209f8ab243ad4092929d"
+    content_sha1         = "9e1d634db36269b1486b1856a26dbae39fd77fb9"
+    content_sha256       = "8364046f1e89a3916763fdd325834846a002dde21369d98f9cf06a4b80551e05"
+    content_sha512       = "a4711b9ca88f35a0d63022415301edf5cfbc1dd944b832fd4fe953bc0a5826855d971271d439d729af6af73684bbca90db8ba96ed4b89dfc30e199aec6ddcab0"
+    directory_permission = "0777"
++ terraform destroy -auto-approve
+[0m[1mlocal_file.out: Refreshing state... [id=9e1d634db36269b1486b1856a26dbae39fd77fb9][0m
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [31m-[0m destroy[0m
+
+Terraform will perform the following actions:
+
+[1m  # local_file.out[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "local_file" "out" {
+      [31m-[0m[0m content              = <<-EOT
+            terraform works
+        EOT [90m-> null[0m[0m
+      [31m-[0m[0m content_base64sha256 = "g2QEbx6Jo5FnY/3TJYNIRqAC3eITadmPnPBqS4BVHgU=" [90m-> null[0m[0m
+      [31m-[0m[0m content_base64sha512 = "pHEbnKiPNaDWMCJBUwHt9c+8HdlEuDL9T+lTvApYJoVdlxJx1DnXKa9q9zaEu8qQ24upbtS4nfww4Zmuxt3KsA==" [90m-> null[0m[0m
+      [31m-[0m[0m content_md5          = "9f37abd11498209f8ab243ad4092929d" [90m-> null[0m[0m
+      [31m-[0m[0m content_sha1         = "9e1d634db36269b1486b1856a26dbae39fd77fb9" [90m-> null[0m[0m
+      [31m-[0m[0m content_sha256       = "8364046f1e89a3916763fdd325834846a002dde21369d98f9cf06a4b80551e05" [90m-> null[0m[0m
+      [31m-[0m[0m content_sha512       = "a4711b9ca88f35a0d63022415301edf5cfbc1dd944b832fd4fe953bc0a5826855d971271d439d729af6af73684bbca90db8ba96ed4b89dfc30e199aec6ddcab0" [90m-> null[0m[0m
+      [31m-[0m[0m directory_permission = "0777" [90m-> null[0m[0m
+      [31m-[0m[0m file_permission      = "0777" [90m-> null[0m[0m
+      [31m-[0m[0m filename             = "./out.txt" [90m-> null[0m[0m
+      [31m-[0m[0m id                   = "9e1d634db36269b1486b1856a26dbae39fd77fb9" [90m-> null[0m[0m
+    }
+
+[1mPlan:[0m 0 to add, 0 to change, 1 to destroy.
+[0m[0m[1mlocal_file.out: Destroying... [id=9e1d634db36269b1486b1856a26dbae39fd77fb9][0m[0m
+[0m[1mlocal_file.out: Destruction complete after 0s[0m
+[0m[1m[32m
+Destroy complete! Resources: 1 destroyed.
+[0m
