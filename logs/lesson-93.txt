@@ -1,53 +1,27 @@
 === lesson: 93 ===
 === dir: . ===
 === commands ===
-mkdir -p site && echo '<h1>من الملفات على السيرفر</h1>' > site/index.html; docker volume create appdata; docker run -d --name web -p 8081:80 -v "$PWD/site:/usr/share/nginx/html:ro" nginx:1.27-alpine; for i in $(seq 1 30); do curl -s -o /dev/null localhost:8081 && break; sleep 1; done; curl -s localhost:8081 | head -2; docker rm -f web
+docker volume create appdata; docker run -d --name v1 -v appdata:/data alpine:3.20 sh -c 'echo "اتكتب من جوه الحاوية" > /data/note.txt; sleep 600'; docker exec v1 cat /data/note.txt; docker rm -f v1; docker run --rm -v appdata:/data alpine:3.20 cat /data/note.txt; docker volume ls
 === output ===
-+ mkdir -p site
-+ echo '<h1>من الملفات على السيرفر</h1>'
 + docker volume create appdata
 appdata
-+ docker run -d --name web -p 8081:80 -v /home/runner/work/devops-labs/devops-labs/site:/usr/share/nginx/html:ro nginx:1.27-alpine
-Unable to find image 'nginx:1.27-alpine' locally
-1.27-alpine: Pulling from library/nginx
-39c2ddfd6010: Pulling fs layer
-d7e507024086: Pulling fs layer
-f18232174bc9: Pulling fs layer
-81bd8ed7ec67: Pulling fs layer
-34a64644b756: Pulling fs layer
-b464cfdf2a63: Pulling fs layer
-197eb75867ef: Pulling fs layer
-61ca4f733c80: Pulling fs layer
-61ca4f733c80: Download complete
-81bd8ed7ec67: Download complete
-b464cfdf2a63: Download complete
-197eb75867ef: Download complete
-d7e507024086: Download complete
-f18232174bc9: Download complete
-34a64644b756: Download complete
-39c2ddfd6010: Download complete
-9261b9aff737: Download complete
-f18232174bc9: Pull complete
-2a84448aca9c: Download complete
-61ca4f733c80: Pull complete
-81bd8ed7ec67: Pull complete
-b464cfdf2a63: Pull complete
-197eb75867ef: Pull complete
-d7e507024086: Pull complete
-34a64644b756: Pull complete
-39c2ddfd6010: Pull complete
-Digest: sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
-Status: Downloaded newer image for nginx:1.27-alpine
-88b2d294552a1fd9629683219314cb41d0c34ae10792b4a90615935f0599a2c7
-++ seq 1 30
-+ for i in $(seq 1 30)
-+ curl -s -o /dev/null localhost:8081
-+ sleep 1
-+ for i in $(seq 1 30)
-+ curl -s -o /dev/null localhost:8081
-+ break
-+ head -2
-+ curl -s localhost:8081
-<h1>من الملفات على السيرفر</h1>
-+ docker rm -f web
-web
++ docker run -d --name v1 -v appdata:/data alpine:3.20 sh -c 'echo "اتكتب من جوه الحاوية" > /data/note.txt; sleep 600'
+Unable to find image 'alpine:3.20' locally
+3.20: Pulling from library/alpine
+25f1d6b1951a: Pulling fs layer
+25f1d6b1951a: Download complete
+d4050d56ebf2: Download complete
+3a030ca3f633: Download complete
+25f1d6b1951a: Pull complete
+Digest: sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+Status: Downloaded newer image for alpine:3.20
+a7e5c4b24f57d3104cf3c783fd0b771e929f4047dd8e7d13ead64f1ecef96f43
++ docker exec v1 cat /data/note.txt
+اتكتب من جوه الحاوية
++ docker rm -f v1
+v1
++ docker run --rm -v appdata:/data alpine:3.20 cat /data/note.txt
+اتكتب من جوه الحاوية
++ docker volume ls
+DRIVER    VOLUME NAME
+local     appdata
