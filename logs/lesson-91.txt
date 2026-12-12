@@ -1,0 +1,65 @@
+=== lesson: 91 ===
+=== dir: . ===
+=== commands ===
+docker version --format '{{.Server.Version}}'; docker run --rm hello-world; docker run --rm alpine:3.20 sh -c 'cat /etc/os-release | head -2; echo "--- from inside container ---"; hostname; id'; docker images --format 'table {{.Repository}}\t{{.Tag}}\t{{.Size}}'; docker ps -a --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}'
+=== output ===
++ docker version --format '{{.Server.Version}}'
+29.4.2
++ docker run --rm hello-world
+Unable to find image 'hello-world:latest' locally
+latest: Pulling from library/hello-world
+4f55086f7dd0: Pulling fs layer
+4f55086f7dd0: Download complete
+d5e71e642bf5: Download complete
+4f55086f7dd0: Pull complete
+Digest: sha256:8c1bdbe92e92a6c632bd8ece95b3547a40c7607df1e44fd91f649a030a4abdd1
+Status: Downloaded newer image for hello-world:latest
+
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+
+To generate this message, Docker took the following steps:
+ 1. The Docker client contacted the Docker daemon.
+ 2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
+    (amd64)
+ 3. The Docker daemon created a new container from that image which runs the
+    executable that produces the output you are currently reading.
+ 4. The Docker daemon streamed that output to the Docker client, which sent it
+    to your terminal.
+
+To try something more ambitious, you can run an Ubuntu container with:
+ $ docker run -it ubuntu bash
+
+Share images, automate workflows, and more with a free Docker ID:
+ https://hub.docker.com/
+
+For more examples and ideas, visit:
+ https://docs.docker.com/get-started/
+
++ docker run --rm alpine:3.20 sh -c 'cat /etc/os-release | head -2; echo "--- from inside container ---"; hostname; id'
+Unable to find image 'alpine:3.20' locally
+3.20: Pulling from library/alpine
+25f1d6b1951a: Pulling fs layer
+25f1d6b1951a: Download complete
+3a030ca3f633: Download complete
+d4050d56ebf2: Download complete
+25f1d6b1951a: Pull complete
+Digest: sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+Status: Downloaded newer image for alpine:3.20
+NAME="Alpine Linux"
+ID=alpine
+--- from inside container ---
+5791215b3edf
+uid=0(root) gid=0(root) groups=0(root),0(root),1(bin),2(daemon),3(sys),4(adm),6(disk),10(wheel),11(floppy),20(dialout),26(tape),27(video)
++ docker images --format 'table {{.Repository}}\t{{.Tag}}\t{{.Size}}'
+REPOSITORY                                   TAG       SIZE
+ghcr.io/github/gh-aw-firewall/squid          latest    85.1MB
+ghcr.io/github/gh-aw-firewall/agent          latest    1.47GB
+ghcr.io/github/gh-aw-firewall/api-proxy      latest    532MB
+ghcr.io/github/gh-aw-mcpg                    latest    270MB
+ghcr.io/dependabot/dependabot-updater-core   latest    1.27GB
+ghcr.io/github/github-mcp-server             latest    73MB
+alpine                                       3.20      12.2MB
+hello-world                                  latest    25.9kB
++ docker ps -a --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}'
+NAMES     IMAGE     STATUS
