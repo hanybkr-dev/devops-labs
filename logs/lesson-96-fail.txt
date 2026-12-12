@@ -1,0 +1,132 @@
+=== lesson: 96-fail ===
+=== dir: labs/lesson-96 ===
+=== commands ===
+docker build -f Dockerfile.multistage -t demo:broken .; docker run -d --name multi -p 8083:8080 demo:broken; sleep 6; docker ps -a --format 'table {{.Names}}\t{{.Status}}'; (docker logs multi 2>&1 | tail -8 || true); (docker exec multi nginx -t 2>&1 || true); docker rm -f multi
+=== output ===
++ docker build -f Dockerfile.multistage -t demo:broken .
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.multistage
+#1 transferring dockerfile: 290B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/nginx:1.27-alpine
+#2 ...
+
+#3 [auth] library/nginx:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#4 [auth] library/node:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/node:20-alpine
+#5 DONE 0.7s
+
+#2 [internal] load metadata for docker.io/library/nginx:1.27-alpine
+#2 DONE 0.8s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 64B done
+#6 DONE 0.0s
+
+#7 [stage-1 1/3] FROM docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+#7 resolve docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 0.0s done
+#7 ...
+
+#8 [internal] load build context
+#8 transferring context: 282B done
+#8 DONE 0.0s
+
+#7 [stage-1 1/3] FROM docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+#7 sha256:39c2ddfd6010082a4a646e7ca44e95aca9bf3eaebc00f17f7ccc2954004f2a7d 13.63MB / 15.52MB 0.2s
+#7 sha256:39c2ddfd6010082a4a646e7ca44e95aca9bf3eaebc00f17f7ccc2954004f2a7d 15.52MB / 15.52MB 0.3s done
+#7 sha256:34a64644b756511a2e217f0508e11d1a572085d66cd6dc9a555a082ad49a3102 1.40kB / 1.40kB 0.3s done
+#7 sha256:d7e5070240863957ebb0b5a44a5729963c3462666baa2947d00628cb5f2d5773 955B / 955B 0.3s done
+#7 sha256:81bd8ed7ec6789b0cb7f1b47ee731c522f6dba83201ec73cd6bca1350f582948 402B / 402B 0.3s done
+#7 sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870 3.64MB / 3.64MB 0.1s done
+#7 extracting sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870
+#7 sha256:b464cfdf2a6319875aeb27359ec549790ce14d8214fcb16ef915e4530e5ed235 629B / 629B 0.1s done
+#7 sha256:61ca4f733c802afd9e05a32f0de0361b6d713b8b53292dc15fb093229f648674 1.79MB / 1.79MB 0.2s
+#7 extracting sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870 0.1s done
+#7 sha256:61ca4f733c802afd9e05a32f0de0361b6d713b8b53292dc15fb093229f648674 1.79MB / 1.79MB 0.2s done
+#7 extracting sha256:61ca4f733c802afd9e05a32f0de0361b6d713b8b53292dc15fb093229f648674 0.1s done
+#7 extracting sha256:b464cfdf2a6319875aeb27359ec549790ce14d8214fcb16ef915e4530e5ed235 0.0s done
+#7 DONE 0.9s
+
+#9 [build 1/4] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#9 resolve docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 0.0s done
+#9 sha256:fff4e2c1b189bf87d63ad8bd07f7f4eb288d6f2b6a07a8bb44c60e8c075d2096 445B / 445B 0.1s done
+#9 sha256:b2cbbfe903b0821005780971ddc5892edcc4ce74c5a48d82e1d2b382edac3122 1.26MB / 1.26MB 0.2s done
+#9 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 43.23MB / 43.23MB 0.6s done
+#9 sha256:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb 3.86MB / 3.86MB 0.3s done
+#9 extracting sha256:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb 0.3s done
+#9 extracting sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287
+#9 ...
+
+#7 [stage-1 1/3] FROM docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+#7 extracting sha256:d7e5070240863957ebb0b5a44a5729963c3462666baa2947d00628cb5f2d5773 done
+#7 extracting sha256:81bd8ed7ec6789b0cb7f1b47ee731c522f6dba83201ec73cd6bca1350f582948 done
+#7 extracting sha256:197eb75867ef4fcecd4724f17b0972ab0489436860a594a9445f8eaff8155053 done
+#7 extracting sha256:34a64644b756511a2e217f0508e11d1a572085d66cd6dc9a555a082ad49a3102 done
+#7 extracting sha256:39c2ddfd6010082a4a646e7ca44e95aca9bf3eaebc00f17f7ccc2954004f2a7d 0.2s done
+#7 DONE 1.2s
+
+#9 [build 1/4] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#9 extracting sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 0.7s done
+#9 DONE 1.4s
+
+#9 [build 1/4] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#9 extracting sha256:b2cbbfe903b0821005780971ddc5892edcc4ce74c5a48d82e1d2b382edac3122 0.0s done
+#9 extracting sha256:fff4e2c1b189bf87d63ad8bd07f7f4eb288d6f2b6a07a8bb44c60e8c075d2096 done
+#9 DONE 1.4s
+
+#10 [build 2/4] WORKDIR /src
+#10 DONE 1.2s
+
+#11 [build 3/4] COPY site/ .
+#11 DONE 0.0s
+
+#12 [build 4/4] RUN echo "بناء الموقع..." && ls -la
+#12 0.117 بناء الموقع...
+#12 0.117 total 12
+#12 0.117 drwxr-xr-x    1 root     root          4096 Dec 12 22:08 .
+#12 0.117 drwxr-xr-x    1 root     root          4096 Dec 12 22:08 ..
+#12 0.117 -rw-r--r--    1 root     root           210 Dec 12 22:08 index.html
+#12 DONE 0.1s
+
+#13 [stage-1 2/3] COPY --from=build /src /usr/share/nginx/html
+#13 DONE 0.0s
+
+#14 [stage-1 3/3] RUN chown -R nginx:nginx /usr/share/nginx/html
+#14 DONE 0.1s
+
+#15 exporting to image
+#15 exporting layers 0.0s done
+#15 exporting manifest sha256:25a62574655c967f5a855952529bec0610ea24abf9b8856985a058d51602e287 0.0s done
+#15 exporting config sha256:f8e416621c85f64731d8217aa6c1d9b026b0e90a50a7c6d4274d9db65901dbae done
+#15 exporting attestation manifest sha256:06fde8fec9454c4a82162eca19348f85a2fbb1ff7bf94829c9f06e2490630d9f done
+#15 exporting manifest list sha256:4d74010ada3b3363c9e8e87d02f55be62ed572c58d791f177fb82673190f021a done
+#15 naming to docker.io/library/demo:broken done
+#15 unpacking to docker.io/library/demo:broken 0.0s done
+#15 DONE 0.1s
++ docker run -d --name multi -p 8083:8080 demo:broken
+eb9997491d2f3656cb6d087f485734b7e21d0500795d2e295ef6c4544bbc768d
++ sleep 6
++ docker ps -a --format 'table {{.Names}}\t{{.Status}}'
+NAMES     STATUS
+multi     Exited (1) 6 seconds ago
++ docker logs multi
++ tail -8
+/docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+/docker-entrypoint.sh: Configuration complete; ready for start up
+2026/12/12 22:08:19 [warn] 1#1: the "user" directive makes sense only if the master process runs with super-user privileges, ignored in /etc/nginx/nginx.conf:2
+nginx: [warn] the "user" directive makes sense only if the master process runs with super-user privileges, ignored in /etc/nginx/nginx.conf:2
+2026/12/12 22:08:19 [emerg] 1#1: mkdir() "/var/cache/nginx/client_temp" failed (13: Permission denied)
+nginx: [emerg] mkdir() "/var/cache/nginx/client_temp" failed (13: Permission denied)
++ docker exec multi nginx -t
+Error response from daemon: container eb9997491d2f3656cb6d087f485734b7e21d0500795d2e295ef6c4544bbc768d is not running
++ true
++ docker rm -f multi
+multi
