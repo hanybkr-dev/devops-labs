@@ -160,11 +160,13 @@ lesson55() {
 lesson56() {
   set -x
   sudo apt-get install -y -q nginx >/dev/null 2>&1; systemctl is-active nginx
+  sudo systemctl enable --now nginx; sleep 2; systemctl is-active nginx
+  sudo rm -f /etc/nginx/sites-enabled/default
   sudo mkdir -p /var/www/demo && echo "<h1>موقع على nginx</h1>" | sudo tee /var/www/demo/index.html
   sudo cp site.conf /etc/nginx/sites-available/demo.conf; sudo ln -sf /etc/nginx/sites-available/demo.conf /etc/nginx/sites-enabled/demo.conf
   sudo nginx -t
   sudo systemctl reload nginx; sleep 2; systemctl is-active nginx; curl -s localhost/ | head -3
-  curl -s -o /dev/null -w 'proxy=%{http_code}\n' localhost/api/
+  for i in $(seq 1 20); do curl -s -o /dev/null localhost/api/ && break; sleep 1; done; curl -s -o /dev/null -w 'proxy=%{http_code}\n' localhost/api/
   sudo systemctl status nginx --no-pager | head -6
 }
 
