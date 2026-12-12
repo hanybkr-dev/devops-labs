@@ -1,0 +1,59 @@
+=== lesson: 94 ===
+=== dir: . ===
+=== commands ===
+docker network create appnet; docker run -d --name web1 --network appnet nginx:1.27-alpine; docker run --rm --network appnet alpine:3.20 sh -c 'apk add --no-cache -q curl >/dev/null && curl -s -m 3 http://web1:80 | head -2'; docker network inspect appnet --format '{{range .Containers}}{{.Name}} {{end}}'; docker run --rm alpine:3.20 sh -c 'getent hosts web1 || echo "مش لاقي web1 — الشبكة الافتراضية مش بتعرف الأسماء"'; docker run -d --name web2 -p 8082:80 nginx:1.27-alpine; curl -s -o /dev/null -w 'published=%{http_code}\n' localhost:8082; docker rm -f web1 web2; docker network rm appnet
+=== output ===
++ docker network create appnet
+d860b15686872e3bb5727bb41bd687c769303ecdb640217e9b170ffee251a0ff
++ docker run -d --name web1 --network appnet nginx:1.27-alpine
+Unable to find image 'nginx:1.27-alpine' locally
+1.27-alpine: Pulling from library/nginx
+39c2ddfd6010: Pulling fs layer
+d7e507024086: Pulling fs layer
+197eb75867ef: Pulling fs layer
+34a64644b756: Pulling fs layer
+81bd8ed7ec67: Pulling fs layer
+f18232174bc9: Pulling fs layer
+b464cfdf2a63: Pulling fs layer
+61ca4f733c80: Pulling fs layer
+b464cfdf2a63: Download complete
+61ca4f733c80: Download complete
+d7e507024086: Download complete
+197eb75867ef: Download complete
+34a64644b756: Download complete
+81bd8ed7ec67: Download complete
+2a84448aca9c: Download complete
+f18232174bc9: Download complete
+39c2ddfd6010: Download complete
+9261b9aff737: Download complete
+f18232174bc9: Pull complete
+b464cfdf2a63: Pull complete
+61ca4f733c80: Pull complete
+d7e507024086: Pull complete
+197eb75867ef: Pull complete
+34a64644b756: Pull complete
+81bd8ed7ec67: Pull complete
+39c2ddfd6010: Pull complete
+Digest: sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+Status: Downloaded newer image for nginx:1.27-alpine
+dcae3b2efeb15d078690c47a17ddd8c2adb4d58c17b2c5b2d597f68c3935092e
++ docker run --rm --network appnet alpine:3.20 sh -c 'apk add --no-cache -q curl >/dev/null && curl -s -m 3 http://web1:80 | head -2'
+Unable to find image 'alpine:3.20' locally
+3.20: Pulling from library/alpine
+25f1d6b1951a: Pulling fs layer
+25f1d6b1951a: Download complete
+3a030ca3f633: Download complete
+d4050d56ebf2: Download complete
+25f1d6b1951a: Pull complete
+Digest: sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+Status: Downloaded newer image for alpine:3.20
+<!DOCTYPE html>
+<html>
++ docker network inspect appnet --format '{{range .Containers}}{{.Name}} {{end}}'
+web1 
++ docker run --rm alpine:3.20 sh -c 'getent hosts web1 || echo "مش لاقي web1 — الشبكة الافتراضية مش بتعرف الأسماء"'
+مش لاقي web1 — الشبكة الافتراضية مش بتعرف الأسماء
++ docker run -d --name web2 -p 8082:80 nginx:1.27-alpine
+3b2247587582172c456b2679478df0ee24b6d8d8525dac6cd1d57803a8696860
++ curl -s -o /dev/null -w 'published=%{http_code}\n' localhost:8082
+published=000
