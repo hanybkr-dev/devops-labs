@@ -27,7 +27,7 @@ resource "local_file" "public_key" {
 }
 
 output "password_length" {
-  value     = length(var.db_password)
+  value     = length(nonsensitive(var.db_password))
   sensitive = false
 }
 
