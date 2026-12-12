@@ -192,7 +192,7 @@ lesson58() {
 }
 
 for n in 51 52 53 54 55 56 57 58; do
-  ( "lesson$n" ) 2>&1 | tee -a "$LOGDIR/lesson-$n.txt"
+  ( "lesson$n" ) 2>&1 | tee "$LOGDIR/lesson-$n.txt"
 done
 
 echo "=== log files ==="
