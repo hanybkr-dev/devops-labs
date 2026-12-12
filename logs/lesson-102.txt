@@ -1,0 +1,73 @@
+=== lesson: 102 ===
+=== dir: labs/k8s ===
+=== commands ===
+kind create cluster --name demo --wait 150s; kubectl create deployment web --image=nginx:1.27-alpine --replicas=2; sleep 5; kubectl get deploy,rs,pods -o wide; kubectl get pods --show-labels | head -4; POD=$(kubectl get pod -l app=web -o jsonpath='{.items[0].metadata.name}'); echo "بمسح: $POD"; kubectl delete pod $POD; sleep 8; kubectl get pods; kubectl scale deployment web --replicas=4; sleep 8; kubectl get pods; kubectl scale deployment web --replicas=2; sleep 6; kubectl get pods
+=== output ===
++ kind create cluster --name demo --wait 150s
+Creating cluster "demo" ...
+ • Ensuring node image (kindest/node:v1.37.0) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.37.0) 🖼️
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Waiting ≤ 2m30s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 2m30s for control-plane = Ready ⏳
+ • Ready after 17s 💚
+Set kubectl context to "kind-demo"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-demo
+
+Have a question, bug, or feature request? Let us know! https://kind.sigs.k8s.io/#community 🙂
++ kubectl create deployment web --image=nginx:1.27-alpine --replicas=2
+deployment.apps/web created
++ sleep 5
++ kubectl get deploy,rs,pods -o wide
+NAME                  READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES              SELECTOR
+deployment.apps/web   2/2     2            2           5s    nginx        nginx:1.27-alpine   app=web
+
+NAME                            DESIRED   CURRENT   READY   AGE   CONTAINERS   IMAGES              SELECTOR
+replicaset.apps/web-7c6cdd646   2         2         2       5s    nginx        nginx:1.27-alpine   app=web,pod-template-hash=7c6cdd646
+
+NAME                      READY   STATUS    RESTARTS   AGE   IP           NODE                 NOMINATED NODE   READINESS GATES
+pod/web-7c6cdd646-whhlg   1/1     Running   0          5s    10.244.0.6   demo-control-plane   <none>           <none>
+pod/web-7c6cdd646-x5gpg   1/1     Running   0          5s    10.244.0.5   demo-control-plane   <none>           <none>
++ head -4
++ kubectl get pods --show-labels
+NAME                  READY   STATUS    RESTARTS   AGE   LABELS
+web-7c6cdd646-whhlg   1/1     Running   0          5s    app=web,pod-template-hash=7c6cdd646
+web-7c6cdd646-x5gpg   1/1     Running   0          5s    app=web,pod-template-hash=7c6cdd646
+++ kubectl get pod -l app=web -o 'jsonpath={.items[0].metadata.name}'
++ POD=web-7c6cdd646-whhlg
++ echo 'بمسح: web-7c6cdd646-whhlg'
+بمسح: web-7c6cdd646-whhlg
++ kubectl delete pod web-7c6cdd646-whhlg
+pod "web-7c6cdd646-whhlg" deleted from default namespace
++ sleep 8
++ kubectl get pods
+NAME                  READY   STATUS    RESTARTS   AGE
+web-7c6cdd646-ckc4t   1/1     Running   0          11s
+web-7c6cdd646-x5gpg   1/1     Running   0          16s
++ kubectl scale deployment web --replicas=4
+deployment.apps/web scaled
++ sleep 8
++ kubectl get pods
+NAME                  READY   STATUS    RESTARTS   AGE
+web-7c6cdd646-ckc4t   1/1     Running   0          19s
+web-7c6cdd646-qpthh   1/1     Running   0          8s
+web-7c6cdd646-wp76d   1/1     Running   0          8s
+web-7c6cdd646-x5gpg   1/1     Running   0          24s
++ kubectl scale deployment web --replicas=2
+deployment.apps/web scaled
++ sleep 6
++ kubectl get pods
+NAME                  READY   STATUS    RESTARTS   AGE
+web-7c6cdd646-ckc4t   1/1     Running   0          25s
+web-7c6cdd646-x5gpg   1/1     Running   0          30s
