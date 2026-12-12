@@ -1,0 +1,22 @@
+name: lab
+
+on:
+  workflow_dispatch:
+    inputs:
+      commands:
+        description: 'Docker commands to run (separate several with ; or &&)'
+        required: true
+        default: 'docker version'
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run lab commands
+        env:
+          COMMANDS: ${{ inputs.commands }}
+        run: |
+          echo "=== commands ==="
+          echo "$COMMANDS"
+          echo "=== output ==="
+          bash -euxo pipefail -c "$COMMANDS"
