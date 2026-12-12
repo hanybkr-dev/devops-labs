@@ -1,7 +1,7 @@
 === lesson: 103 ===
 === dir: labs/k8s ===
 === commands ===
-kind create cluster --name demo --wait 150s; kubectl create deployment web --image=nginx:1.27-alpine --replicas=2; kubectl expose deployment web --type=NodePort --port=80; sleep 5; kubectl get svc; kubectl run curl-test --rm -i --restart=Never --image=curlimages/curl -- curl -s -m 10 http://web | head -4; (kubectl port-forward svc/web 8080:80 >/tmp/pf.log 2>&1 &) ; sleep 6; curl -s -o /dev/null -w 'port_forward=%{http_code}\n' localhost:8080; kubectl get endpoints web
+kind create cluster --name demo --wait 150s; kubectl create deployment web --image=nginx:1.27-alpine --replicas=2; kubectl expose deployment web --type=NodePort --port=80; sleep 5; kubectl get svc; (kubectl run curl-test --rm -i --restart=Never --image=curlimages/curl -- curl -s -m 10 http://web 2>&1 | head -4) || true; (kubectl port-forward svc/web 8080:80 >/tmp/pf.log 2>&1 &) ; sleep 6; curl -s -o /dev/null -w 'port_forward=%{http_code}\n' localhost:8080; kubectl get endpoints web
 === output ===
 + kind create cluster --name demo --wait 150s
 Creating cluster "demo" ...
@@ -25,22 +25,28 @@ You can now use your cluster with:
 
 kubectl cluster-info --context kind-demo
 
-Thanks for using kind! 😊
+Have a question, bug, or feature request? Let us know! https://kind.sigs.k8s.io/#community 🙂
 + kubectl create deployment web --image=nginx:1.27-alpine --replicas=2
 deployment.apps/web created
 + kubectl expose deployment web --type=NodePort --port=80
 service/web exposed
 + sleep 5
 + kubectl get svc
-NAME         TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
-kubernetes   ClusterIP   10.96.0.1       <none>        443/TCP        28s
-web          NodePort    10.96.236.221   <none>        80:32075/TCP   5s
+NAME         TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE
+kubernetes   ClusterIP   10.96.0.1      <none>        443/TCP        28s
+web          NodePort    10.96.219.21   <none>        80:30935/TCP   5s
 + kubectl run curl-test --rm -i --restart=Never --image=curlimages/curl -- curl -s -m 10 http://web
 + head -4
-All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
-If you don't see a command prompt, try pressing enter.
 <!DOCTYPE html>
 <html>
 <head>
 <title>Welcome to nginx!</title>
-warning: couldn't attach to pod/curl-test, falling back to streaming logs: Internal error occurred: Internal error occurred: error attaching to container: failed to load task: context deadline exceeded
++ true
++ kubectl port-forward svc/web 8080:80
++ sleep 6
++ curl -s -o /dev/null -w 'port_forward=%{http_code}\n' localhost:8080
+port_forward=200
++ kubectl get endpoints web
+Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+NAME   ENDPOINTS                     AGE
+web    10.244.0.5:80,10.244.0.6:80   14s
