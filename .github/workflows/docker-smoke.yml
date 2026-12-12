@@ -1,0 +1,14 @@
+name: docker-smoke
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Docker version
+        run: docker version
+      - name: Docker hello-world
+        run: docker run --rm hello-world
