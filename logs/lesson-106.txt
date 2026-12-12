@@ -1,0 +1,66 @@
+=== lesson: 106 ===
+=== dir: labs/k8s ===
+=== commands ===
+kind create cluster --name demo --wait 150s; kubectl apply -f 106-limits.yaml; sleep 10; kubectl get pods; kubectl describe pod -l app=limited | grep -A6 -E 'Limits|Requests' | head -12; kubectl get pod oom-demo -o jsonpath='{.status.containerStatuses[0].state.terminated.reason}'; echo; kubectl describe pod oom-demo | tail -6; kubectl top nodes 2>&1 | head -3
+=== output ===
++ kind create cluster --name demo --wait 150s
+Creating cluster "demo" ...
+ • Ensuring node image (kindest/node:v1.37.0) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.37.0) 🖼️
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Waiting ≤ 2m30s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 2m30s for control-plane = Ready ⏳
+ • Ready after 18s 💚
+Set kubectl context to "kind-demo"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-demo
+
+Have a question, bug, or feature request? Let us know! https://kind.sigs.k8s.io/#community 🙂
++ kubectl apply -f 106-limits.yaml
+deployment.apps/limited created
+pod/oom-demo created
++ sleep 10
++ kubectl get pods
+NAME                       READY   STATUS      RESTARTS   AGE
+limited-796fbcdcc9-5wrv4   1/1     Running     0          10s
+limited-796fbcdcc9-wx9vh   1/1     Running     0          10s
+oom-demo                   0/1     OOMKilled   0          10s
++ kubectl describe pod -l app=limited
++ grep -A6 -E 'Limits|Requests'
++ head -12
+    Limits:
+      cpu:     200m
+      memory:  128Mi
+    Requests:
+      cpu:        100m
+      memory:     64Mi
+    Environment:  <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-sh6tq (ro)
+Conditions:
+--
+    Limits:
++ kubectl get pod oom-demo -o 'jsonpath={.status.containerStatuses[0].state.terminated.reason}'
+OOMKilled+ echo
+
++ kubectl describe pod oom-demo
++ tail -6
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  10s   default-scheduler  Successfully assigned default/oom-demo to demo-control-plane
+  Normal  Pulling    10s   kubelet            spec.containers{eat}: Pulling image "python:3.12-alpine"
+  Normal  Pulled     8s    kubelet            spec.containers{eat}: Successfully pulled image "python:3.12-alpine" in 1.503s (1.503s including waiting). Image size: 18099405 bytes.
+  Normal  Created    8s    kubelet            spec.containers{eat}: Container created
+  Normal  Started    8s    kubelet            spec.containers{eat}: Container started
++ kubectl top nodes
++ head -3
+error: Metrics API not available
