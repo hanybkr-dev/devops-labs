@@ -1,0 +1,179 @@
+=== lesson: 95 ===
+=== dir: labs/lesson-92 ===
+=== commands ===
+docker compose up -d --build; docker compose ps --format 'table {{.Name}}\t{{.Service}}\t{{.Status}}'; curl -s localhost:8000/health; docker compose logs --tail 5 web; docker compose exec -T db pg_isready -U postgres -d appdb; docker compose down; docker volume ls | grep pgdata
+=== output ===
++ docker compose up -d --build
+ Image postgres:16-alpine Pulling 
+ aaf58bcf4530 Pulling fs layer 0B
+ 27d27886f93b Pulling fs layer 0B
+ 916b0eb93fde Pulling fs layer 0B
+ 572487191001 Pulling fs layer 0B
+ 898651e0ce15 Pulling fs layer 0B
+ 0f410340a957 Pulling fs layer 0B
+ 23754c26a4ad Pulling fs layer 0B
+ 500db269cc2e Pulling fs layer 0B
+ 9097855ad67b Pulling fs layer 0B
+ e2a854d6d25e Pulling fs layer 0B
+ aaf58bcf4530 Download complete 0B
+ 23754c26a4ad Download complete 0B
+ 500db269cc2e Download complete 0B
+ 9097855ad67b Download complete 0B
+ 916b0eb93fde Download complete 0B
+ 0f410340a957 Download complete 0B
+ 27d27886f93b Downloading 8.389MB
+ 898651e0ce15 Download complete 0B
+ 572487191001 Download complete 0B
+ e2a854d6d25e Download complete 0B
+ eb872e918173 Download complete 0B
+ 916b0eb93fde Extracting 1B
+ 27d27886f93b Downloading 33.55MB
+ 11c1972e35d8 Download complete 0B
+ 916b0eb93fde Extracting 1B
+ 27d27886f93b Downloading 63.96MB
+ 500db269cc2e Pull complete 0B
+ 9097855ad67b Pull complete 0B
+ 916b0eb93fde Pull complete 0B
+ 0f410340a957 Pull complete 0B
+ 898651e0ce15 Pull complete 0B
+ 27d27886f93b Downloading 95.42MB
+ 27d27886f93b Download complete 0B
+ 27d27886f93b Extracting 1B
+ 27d27886f93b Extracting 1B
+ 27d27886f93b Extracting 1B
+ 27d27886f93b Extracting 1B
+ 27d27886f93b Extracting 1B
+ 27d27886f93b Extracting 1B
+ 27d27886f93b Extracting 1B
+ 27d27886f93b Extracting 1B
+ 27d27886f93b Extracting 1B
+ 27d27886f93b Extracting 1B
+ 27d27886f93b Extracting 1B
+ 27d27886f93b Extracting 2B
+ 27d27886f93b Extracting 2B
+ 27d27886f93b Extracting 2B
+ 27d27886f93b Extracting 2B
+ 27d27886f93b Extracting 2B
+ 27d27886f93b Extracting 2B
+ aaf58bcf4530 Pull complete 0B
+ 23754c26a4ad Pull complete 0B
+ 572487191001 Pull complete 0B
+ e2a854d6d25e Pull complete 0B
+ 27d27886f93b Pull complete 0B
+ Image postgres:16-alpine Pulled 
+ Image lesson-92-web Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 556B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 200B 0.0s done
+#2 DONE 0.0s
+
+#3 [auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/python:3.12-slim
+#4 DONE 0.4s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 368B done
+#6 DONE 0.0s
+
+#7 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#7 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#7 sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 248B / 248B 0.0s done
+#7 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.29MB / 1.29MB 0.1s done
+#7 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB 0.1s done
+#7 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.2s done
+#7 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+#7 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0.7s done
+#7 DONE 0.9s
+
+#7 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#7 extracting sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 0.1s done
+#7 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712
+#7 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 0.3s done
+#7 DONE 1.3s
+
+#7 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#7 extracting sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 done
+#7 DONE 1.3s
+
+#8 [2/5] WORKDIR /app
+#8 DONE 1.0s
+
+#9 [3/5] COPY requirements.txt .
+#9 DONE 0.0s
+
+#10 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#10 1.475 Collecting flask==3.0.3 (from -r requirements.txt (line 1))
+#10 1.510   Downloading flask-3.0.3-py3-none-any.whl.metadata (3.2 kB)
+#10 1.536 Collecting Werkzeug>=3.0.0 (from flask==3.0.3->-r requirements.txt (line 1))
+#10 1.543   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+#10 1.559 Collecting Jinja2>=3.1.2 (from flask==3.0.3->-r requirements.txt (line 1))
+#10 1.566   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#10 1.580 Collecting itsdangerous>=2.1.2 (from flask==3.0.3->-r requirements.txt (line 1))
+#10 1.587   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#10 1.606 Collecting click>=8.1.3 (from flask==3.0.3->-r requirements.txt (line 1))
+#10 1.614   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#10 1.625 Collecting blinker>=1.6.2 (from flask==3.0.3->-r requirements.txt (line 1))
+#10 1.632   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#10 1.689 Collecting MarkupSafe>=2.0 (from Jinja2>=3.1.2->flask==3.0.3->-r requirements.txt (line 1))
+#10 1.696   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#10 1.708 Downloading flask-3.0.3-py3-none-any.whl (101 kB)
+#10 1.724 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#10 1.731 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#10 1.739 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#10 1.746 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#10 1.754 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+#10 1.762 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#10 1.780 Installing collected packages: MarkupSafe, itsdangerous, click, blinker, Werkzeug, Jinja2, flask
+#10 2.135 Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.4 Werkzeug-3.1.9 blinker-1.9.0 click-8.5.1 flask-3.0.3 itsdangerous-2.2.0
+#10 2.136 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#10 2.216 
+#10 2.216 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#10 2.216 [notice] To update, run: pip install --upgrade pip
+#10 DONE 2.3s
+
+#11 [5/5] COPY app.py .
+#11 DONE 0.0s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 0.6s done
+#12 exporting manifest sha256:bd4656644e01ce5e67813403b523da644081fd1f8a61cd7c2e389e996133b894 done
+#12 exporting config sha256:564679ba30832e228a509b1f6da487aa2b33db72c98151ce3c68dc28764c30ff done
+#12 exporting attestation manifest sha256:a849a73041550e9fcecfda80c31dc58e7aadf2f44fcbf11ca0d272a4446d1d86 0.0s done
+#12 exporting manifest list sha256:cd785e6869ef2e6fd1d6d6fa22210bfe6525b84215fbca19ca00dcc760f2f63c done
+#12 naming to docker.io/library/lesson-92-web:latest done
+#12 unpacking to docker.io/library/lesson-92-web:latest
+#12 unpacking to docker.io/library/lesson-92-web:latest 0.2s done
+#12 DONE 0.8s
+
+#13 resolving provenance for metadata file
+#13 DONE 0.0s
+ Image lesson-92-web Built 
+ Network lesson-92_default Creating 
+ Network lesson-92_default Created 
+ Volume lesson-92_pgdata Creating 
+ Volume lesson-92_pgdata Created 
+ Container lesson-92-db-1 Creating 
+ Container lesson-92-db-1 Created 
+ Container lesson-92-web-1 Creating 
+ Container lesson-92-web-1 Created 
+ Container lesson-92-db-1 Starting 
+ Container lesson-92-db-1 Started 
+ Container lesson-92-db-1 Waiting 
+ Container lesson-92-db-1 Healthy 
+ Container lesson-92-web-1 Starting 
+ Container lesson-92-web-1 Started 
++ docker compose ps --format 'table {{.Name}}\t{{.Service}}\t{{.Status}}'
+NAME              SERVICE   STATUS
+lesson-92-db-1    db        Up 5 seconds (healthy)
+lesson-92-web-1   web       Up Less than a second (health: starting)
++ curl -s localhost:8000/health
