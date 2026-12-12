@@ -1,0 +1,35 @@
+=== lesson: probe-2 ===
+=== dir: labs/probe ===
+=== commands ===
+sudo mkdir -p /opt/demo && echo "hello from systemd service" | sudo tee /opt/demo/index.html; sudo cp demo.service /etc/systemd/system/demo.service; sudo systemctl daemon-reload || true; sudo systemctl start demo || true; sudo systemctl is-active demo || true; sudo systemctl status demo --no-pager | head -8 || true; curl -s localhost:8080 || true; sudo systemctl stop demo || true; sudo systemctl is-active demo || true; sudo systemctl enable demo 2>&1 | head -3 || true; ls -l /etc/systemd/system/multi-user.target.wants/demo.service || true
+=== output ===
++ sudo mkdir -p /opt/demo
++ echo 'hello from systemd service'
++ sudo tee /opt/demo/index.html
+hello from systemd service
++ sudo cp demo.service /etc/systemd/system/demo.service
++ sudo systemctl daemon-reload
++ sudo systemctl start demo
++ sudo systemctl is-active demo
+active
++ sudo systemctl status demo --no-pager
++ head -8
+● demo.service - Demo web service for DevOps course
+     Loaded: loaded (/etc/systemd/system/demo.service; disabled; preset: enabled)
+     Active: active (running) since Sat 2026-12-12 22:17:40 UTC; 24ms ago
+ Invocation: 4f6f07bead794417a81cc930b33fce86
+   Main PID: 2274 (python3)
+      Tasks: 1 (limit: 17436)
+     Memory: 4.3M (peak: 4.3M)
+        CPU: 17ms
++ curl -s localhost:8080
++ true
++ sudo systemctl stop demo
++ sudo systemctl is-active demo
+inactive
++ true
++ sudo systemctl enable demo
++ head -3
+Created symlink '/etc/systemd/system/multi-user.target.wants/demo.service' → '/etc/systemd/system/demo.service'.
++ ls -l /etc/systemd/system/multi-user.target.wants/demo.service
+lrwxrwxrwx 1 root root 32 Dec 12 22:17 /etc/systemd/system/multi-user.target.wants/demo.service -> /etc/systemd/system/demo.service
